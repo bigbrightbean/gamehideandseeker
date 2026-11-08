@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<!-- ===================================================== -->
+<!-- 🧠 HEAD START — COPY -->
+<!-- ===================================================== -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Sounds Blending Game: Hide and Seek</title>
+<link rel="stylesheet" href="style.css">
+
+<!-- ===================================================== -->
+<!-- 🧠 HEAD END -->
+<!-- ===================================================== -->
+
+</head>
+
+<body data-theme="forest">
+
+
+<!-- ===================================================== -->
+<!-- 🟩 HEADER START — COPY -->
+<!-- ===================================================== -->
+
+<header>
+
+  <h1>2 Sounds Blending Game: Hide and Seek</h1>
+
+  <div class="button-row">
+
+    <button id="shuffleBtn">Shuffle</button>
+    <button id="prevBtn">← Previous</button>
+    <button id="nextBtn">Next →</button>
+    <button id="menuBtn">Back to Main Menu</button>
+
+    <!-- 🐾 ANIMAL TO FIND (options are filled in by game.js) -->
+    <select id="animalSelector"></select>
+
+    <!-- 🎨 THEME -->
+    <select id="themeSelector">
+      <option value="forest">🌲 Forest</option>
+      <option value="beach">🏖️ Beach</option>
+      <option value="candy">🍭 Candy Land</option>
+      <option value="space">🚀 Space</option>
+      <option value="snow">⛄ Snowy</option>
+      <option value="farm">🚜 Farm</option>
+      <option value="toys">🧩 Toy Box</option>
+      <option value="sky">☁️ Sky</option>
+      <option value="sea">🪸 Under the Sea</option>
+      <option value="garden">🌷 Flower Garden</option>
+      <option value="fruit">🍉 Fruity</option>
+      <option value="starry">🌟 Starry Space</option>
+      <option value="honey">🌻 Sunflower Honeycomb</option>
+      <option value="hearts">💝 Candy Hearts</option>
+      <option value="bubbles">🫧 Bubble Sea</option>
+      <option value="blossom">🌸 Blossom Flowers</option>
+      <option value="cloudland">☁️ Cloud Land</option>
+      <option value="autumn">🍂 Autumn Leaves</option>
+      <option value="sunny">☀️ Sunny Beach</option>
+      <option value="gems">💎 Sparkly Gems</option>
+      <option value="donuts">🍩 Donut Shop</option>
+      <option value="clover">🍀 Lucky Clover</option>
+      <option value="balloons">🎈 Balloon Party</option>
+      <option value="moon">🌙 Sleepy Moon</option>
+      <option value="neon">⚡ Neon Arcade</option>
+    </select>
+  </div>
+
+</header>
+
+<!-- ===================================================== -->
+<!-- 🟩 HEADER END -->
+<!-- ===================================================== -->
+
+
+
+<!-- ===================================================== -->
+<!-- 🟦 MAIN LAYOUT START — COPY -->
+<!-- ===================================================== -->
+
+<div id="game-container">
+
+
+  <!-- ===================================================== -->
+  <!-- ⭐ PHONICS ENGINE START — COPY -->
+  <!-- ===================================================== -->
+
+  <div id="left-panel">
+
+    <!-- ===================================================== -->
+    <!-- 🖼 PHONICS IMAGE -->
+    <!-- ===================================================== -->
+
+    <img id="image" src="zimages/zplaceholder.png" alt="word image">
+
+
+    <!-- ===================================================== -->
+    <!-- 🔤 PHONICS ROW 1 (STEP 1) -->
+    <!-- ===================================================== -->
+
+    <div class="letters-row spaced" id="row1"></div>
+
+
+    <!-- ===================================================== -->
+    <!-- 🔤 PHONICS ROW 2 (STEP 2) -->
+    <!-- ===================================================== -->
+
+    <div class="letters-row spaced" id="row2"></div>
+
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- ⭐ PHONICS ENGINE END -->
+  <!-- ===================================================== -->
+
+
+
+<!-- ===================================================== -->
+<!-- 🎮 GAME ENGINE START — HIDE & SEEK -->
+<!-- ===================================================== -->
+
+<div id="right-panel">
+
+  <!-- 📝 INSTRUCTION -->
+  <div id="instructionText"></div>
+
+  <!-- 🧮 SCOREBOARD -->
+  <div class="scoreboard">
+
+    <!-- 🐶 DOG TEAM -->
+    <div id="dogTeam" class="team dog active">
+      <span class="team-emoji">🐶</span>
+      <div id="dogPoints" class="goal"></div>
+    </div>
+
+    <!-- 🐯 TIGER TEAM -->
+    <div id="tigerTeam" class="team tiger">
+      <span class="team-emoji">🐯</span>
+      <div id="tigerPoints" class="goal"></div>
+    </div>
+
+  </div>
+
+  <!-- 🌲 GAME AREA -->
+  <div id="game-area">
+    <div id="forestGrid"></div>
+  </div>
+
+</div>
+
+
+<!-- ===================================================== -->
+<!-- 🎮 GAME ENGINE END -->
+<!-- ===================================================== -->
+
+
+</div>
+
+<!-- ===================================================== -->
+<!-- 🟦 MAIN LAYOUT END -->
+<!-- ===================================================== -->
+
+<!-- ===================================================== -->
+<!-- 📜 SCRIPT START — COPY -->
+<!-- ===================================================== -->
+
+<script src="game.js"></script>
+
+<!-- ===================================================== -->
+<!-- 📜 SCRIPT END -->
+<!-- ===================================================== -->
+
+
+</body>
+</html>

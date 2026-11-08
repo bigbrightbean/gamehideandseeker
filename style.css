@@ -1,0 +1,2172 @@
+/* ===================================================== */
+/* 🟦 GLOBAL / BODY START — COPY */
+/* ===================================================== */
+
+body{
+font-family:"Comic Sans MS", "Chalkboard SE", "Comic Neue", "Trebuchet MS", "Helvetica Neue", Arial, sans-serif;
+background:var(--page-bg, #e9f6ff);
+text-align:center;
+transition:background 0.4s;
+margin:0;
+padding:0;
+overflow-x:hidden;
+}
+
+/* ===================================================== */
+/* 🟦 GLOBAL / BODY END */
+/* ===================================================== */
+
+
+
+/* ===================================================== */
+/* 🟩 HEADER START — COPY */
+/* ===================================================== */
+
+header{
+background:white;
+padding:8px;
+box-shadow:0 3px 8px rgba(0,0,0,0.2);
+}
+
+h1{
+font-size:2em;
+margin:5px 0;
+}
+
+.button-row{
+margin-top:5px;
+}
+
+.button-row button{
+background:#3ecf5b;
+color:white;
+border:none;
+border-radius:15px;
+padding:12px 22px;
+font-weight:bold;
+font-size:1.2em;
+margin:5px;
+cursor:pointer;
+box-shadow:0 5px #2fa04a;
+transition:0.2s;
+}
+
+.button-row button:hover{
+transform:scale(1.08);
+}
+
+/* ===================================================== */
+/* 🟩 HEADER END */
+/* ===================================================== */
+
+
+
+/* ===================================================== */
+/* 🟦 MAIN LAYOUT START — COPY */
+/* ===================================================== */
+
+#game-container{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:20px;
+margin:10px;
+}
+
+/* ===================================================== */
+/* 🟦 MAIN LAYOUT END */
+/* ===================================================== */
+
+
+
+/* ===================================================== */
+/* ⭐ PHONICS ENGINE START — COPY */
+/* ===================================================== */
+
+
+/* ===================================================== */
+/* ⭐ PHONICS PANEL (LEFT SIDE) */
+/* ===================================================== */
+
+#left-panel{
+width:40%;
+text-align:center;
+}
+
+
+/* ===================================================== */
+/* 🖼 PHONICS IMAGE */
+/* ===================================================== */
+
+#image{
+width:78%;
+max-width:360px;
+border-radius:15px;
+margin-top:0px;
+margin-bottom:5px;
+transition:transform 0.3s ease;
+}
+
+
+/* ===================================================== */
+/* 🔤 LETTER BOX BASE STYLE */
+/* ===================================================== */
+
+.letter-btn{
+aspect-ratio:1/1;
+width:120px;
+
+font-size:4rem;
+font-weight:bold;
+
+background:linear-gradient(145deg,#0a84ff,#0066cc);
+color:white;
+
+border-radius:25px;
+border:4px solid white;
+
+cursor:pointer;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+box-shadow:
+6px 6px 12px rgba(0,0,0,0.25),
+-4px -4px 10px rgba(255,255,255,0.6),
+inset -4px -4px 8px rgba(0,0,0,0.25),
+inset 4px 4px 8px rgba(255,255,255,0.7);
+
+transition:all 0.2s ease;
+}
+
+
+/* ===================================================== */
+/* ✨ LETTER STATE — ACTIVE (BLUE BOUNCE) */
+/* ===================================================== */
+
+.letter-btn.active{
+animation:bounceVibrateGroup 0.8s infinite;
+}
+
+@keyframes bounceVibrateGroup{
+0%{transform:scale(1);}
+50%{transform:scale(1.05);}
+100%{transform:scale(1);}
+}
+
+
+/* ===================================================== */
+/* ✨ LETTER STATE — SELECTED (ORANGE) */
+/* ===================================================== */
+
+.letter-btn.selected{
+background:linear-gradient(145deg,#ffb347,#ff7f24);
+animation:none;
+}
+
+
+/* ===================================================== */
+/* 🟡 LETTER STATE — BLENDED RESULT */
+/* ===================================================== */
+
+.letter-btn.blended{
+
+background:linear-gradient(145deg,#ffe066,#ffcc00);
+color:black;
+
+/* remove square */
+aspect-ratio:auto;
+
+/* longer box */
+min-width:140px;
+padding:0 20px;
+height:130px;
+
+/* shake effect */
+animation:shake 0.35s cubic-bezier(.36,.07,.19,.97);
+}
+
+
+/* ===================================================== */
+/* ✨ SHAKE ANIMATION */
+/* ===================================================== */
+
+@keyframes shake{
+0%{transform:translateX(0);}
+20%{transform:translateX(-4px);}
+40%{transform:translateX(4px);}
+60%{transform:translateX(-3px);}
+80%{transform:translateX(3px);}
+100%{transform:translateX(0);}
+}
+
+
+/* ===================================================== */
+/* 🔤 PHONICS ROW STRUCTURE */
+/* ===================================================== */
+
+.phonics-block{
+display:flex;
+flex-direction:column;
+align-items:center;
+margin:10px 0;
+}
+
+/* spacing between row1 and row2 */
+#row2{
+margin-top:25px;
+}
+
+.letter-row{
+display:flex;
+justify-content:center;
+gap:80px;
+margin:10px 0;
+}
+
+
+/* ===================================================== */
+/* 🚗 SLIDER BAR */
+/* ===================================================== */
+
+.slider-bar{
+width:320px;
+height:8px;
+background:#222;
+border-radius:6px;
+margin-top:20px;
+position:relative;
+}
+
+
+/* ===================================================== */
+/* ➡️ SLIDER ARROW HEAD */
+/* ===================================================== */
+
+.slider-bar::after{
+content:"";
+position:absolute;
+right:-18px;
+top:50%;
+transform:translateY(-50%);
+
+border-left:28px solid black;
+border-top:12px solid transparent;
+border-bottom:12px solid transparent;
+}
+
+
+/* ===================================================== */
+/* 👉 SLIDER HANDLE (HAND EMOJI) */
+/* ===================================================== */
+
+.car-handle{
+position:absolute;
+left:0;
+top:-30px;
+font-size:48px;
+cursor:pointer;
+}
+
+
+/* ===================================================== */
+/* ⭐ PHONICS ENGINE END */
+/* ===================================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===================================================== */
+/* 🎮 GAME ENGINE START — FINAL CLEAN */
+/* ===================================================== */
+
+/* ===================== */
+/* 🎮 RIGHT PANEL */
+/* ===================== */
+
+#right-panel{
+width:60%;
+text-align:center;
+}
+
+/* ===================== */
+/* 🎮 GAME AREA */
+/* ===================== */
+
+#game-area{
+width:100%;
+max-width:1000px;   /* 🔥 BIGGER BOARD */
+margin:0 auto;
+position:relative;
+}
+
+/* ===================== */
+/* 🧮 SCOREBOARD */
+/* ===================== */
+
+.scoreboard{
+display:flex;
+justify-content:center;
+gap:60px;
+margin-bottom:20px;
+}
+
+/* TEAM BOX */
+.team{
+font-size:28px;
+background:white;
+padding:15px 25px;
+border-radius:16px;
+border:6px solid transparent;
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+/* 🔥 TEAM EMOJI (FIXED — MATCH APPLE) */
+.team-emoji{
+font-size:58px;
+line-height:1;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+/* ACTIVE TEAM */
+.dog.active{
+border-color:#ff3b3b;
+box-shadow:0 0 20px #ff3b3b;
+animation:teamPulse 1.2s infinite;
+}
+
+.tiger.active{
+border-color:#2f80ff;
+box-shadow:0 0 20px #2f80ff;
+animation:teamPulse 1.2s infinite;
+}
+
+@keyframes teamPulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.06);}
+100%{transform:scale(1);}
+}
+
+
+/* ===================================================== */
+/* 🎛️ DROPDOWN — MATCH HEADER BUTTON */
+/* ===================================================== */
+
+#animalSelector,
+#themeSelector{
+
+background-color:#3ecf5b;
+color:white;
+height:52px;
+border:none;
+border-radius:15px;
+
+padding:12px 40px 12px 22px;
+
+font-family:inherit;
+font-weight:bold;
+font-size:1.2em;
+
+margin:5px;
+
+cursor:pointer;
+
+box-shadow:0 5px #2fa04a;
+
+appearance:none;   /* 🔥 remove default style */
+-webkit-appearance:none;
+-moz-appearance:none;
+
+transition:0.2s;
+
+/* dropdown arrow (fake) */
+background-image:
+linear-gradient(45deg, transparent 50%, white 50%),
+linear-gradient(135deg, white 50%, transparent 50%);
+background-position:
+calc(100% - 20px) calc(50% - 2px),
+calc(100% - 15px) calc(50% - 2px);
+background-size:5px 5px;
+background-repeat:no-repeat;
+}
+
+/* 🎨 theme dropdown in orange so it stands out */
+#themeSelector{
+background-color:#ff9800;
+box-shadow:0 5px #c66900;
+}
+
+#animalSelector:hover,
+#themeSelector:hover{
+transform:scale(1.08);
+}
+
+/* list items inside the dropdowns */
+#animalSelector option,
+#themeSelector option,
+#animalSelector optgroup{
+color:#222;
+background:#fff;
+}
+
+
+/* ===================== */
+/* 🧮 SCORE SYSTEM (SPINWHEEL STYLE) */
+/* ===================== */
+
+.goal{
+display:flex;
+gap:12px;
+margin-left:10px;
+align-items:center;
+}
+
+.apple{
+font-size:58px;
+line-height:1;
+display:flex;
+align-items:center;
+justify-content:center;
+transition:0.3s;
+}
+
+.apple.muted{
+filter:grayscale(100%);
+opacity:0.35;
+}
+
+.apple-highlight{
+animation:appleBounce 0.9s ease;
+outline:6px solid white;
+border-radius:50%;
+}
+
+@keyframes appleBounce{
+0%{transform:scale(0.6);}
+20%{transform:scale(1.4);}
+40%{transform:scale(0.9);}
+60%{transform:scale(1.25);}
+80%{transform:scale(0.95);}
+100%{transform:scale(1);}
+}
+
+/* ===================== */
+/* 📝 INSTRUCTION */
+/* ===================== */
+
+.instruction{
+font-size:18px;
+margin-bottom:10px;
+}
+
+/* ===================================================== */
+/* 🌲 GRID (FIXED — RESPONSIVE LIKE RACETRACK) */
+/* ===================================================== */
+
+
+/* ===================================================== */
+/* 🌲 GRID — TRUE SQUARE SYSTEM (FINAL FIX) */
+/* ===================================================== */
+
+#forestGrid{
+
+display:grid;
+
+/* 🔥 ONLY CONTROL COLUMNS */
+grid-template-columns: repeat(7, 1fr);
+
+/* ❌ REMOVE ROW CONTROL */
+grid-template-rows: none;
+
+gap:0;
+
+/* fill panel width */
+width:100%;
+max-width:1000px;
+
+margin:20px auto;
+
+}
+
+/* ===================================================== */
+/* 🌿 TILE — PERFECT SQUARE */
+/* ===================================================== */
+
+.tile{
+
+width:100%;
+
+/* ✅ THIS MAKES TRUE SQUARE */
+aspect-ratio:1 / 1;
+
+/* REMOVE height:100% ❌ */
+border-radius:10px;
+
+/* 🟢 racetrack green */
+background:#6fc276;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+/* 🔥 BIGGER EMOJI */
+font-size:clamp(40px, 5vw, 90px);
+
+cursor:pointer;
+position:relative;
+
+border:2px solid white;
+
+box-shadow:
+inset 2px 2px 6px rgba(255,255,255,0.5),
+inset -2px -2px 6px rgba(0,0,0,0.2);
+
+transition:0.2s;
+
+}
+
+
+/* ===================== */
+/* 🎯 SELECTED */
+/* ===================== */
+
+.tile.selected.dog{
+border-color:#ff3b3b;
+box-shadow:0 0 18px #ff3b3b;
+}
+
+.tile.selected.tiger{
+border-color:#2f80ff;
+box-shadow:0 0 18px #2f80ff;
+}
+
+.tile.selected{
+animation:tileBounce 0.6s infinite;
+}
+
+@keyframes tileBounce{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+/* ===================== */
+/* 🎴 REVEALED */
+/* ===================== */
+
+.tile.revealed{
+background:white;
+font-size:65px; /* bigger reveal */
+}
+.tile.revealed{
+opacity:0.4;
+pointer-events:none;
+filter:grayscale(60%);
+}
+
+
+/* ===================================================== */
+/* 🌿 DECO ELEMENT */
+/* ===================================================== */
+
+.deco{
+display:flex;
+align-items:center;
+justify-content:center;
+width:100%;
+height:100%;
+
+/* 🔥 CRITICAL FIX */
+will-change: transform;
+transform: translateZ(0);
+}
+
+/* ===================================================== */
+/* 🌿 WIGGLE — LIVELY VERSION (HIDE & SEEK) */
+/* ===================================================== */
+
+.deco.anim{
+  animation-name:wiggle;
+  animation-duration:1.4s;
+  animation-timing-function:ease-in-out;
+  animation-iteration-count:infinite;
+  will-change: transform;
+}
+
+/* 💥 JUICIER, MORE CHAOTIC */
+@keyframes wiggle{
+  0%   { transform:rotate(0deg) scale(1); }
+
+  10%  { transform:rotate(6deg) scale(1.12); }
+  20%  { transform:rotate(-6deg) scale(1.12); }
+
+  30%  { transform:rotate(5deg) scale(1.1); }
+  40%  { transform:rotate(-5deg) scale(1.1); }
+
+  50%  { transform:rotate(4deg) scale(1.08); }
+  60%  { transform:rotate(-4deg) scale(1.08); }
+
+  70%  { transform:rotate(3deg) scale(1.06); }
+  80%  { transform:rotate(-3deg) scale(1.05); }
+
+  90%  { transform:rotate(2deg) scale(1.03); }
+  100% { transform:rotate(0deg) scale(1); }
+}
+
+
+/* OPEN BUTTON */
+.openBtn{
+position:absolute;
+bottom:10px;
+
+background:linear-gradient(180deg,#ffd84d,#ffb800);
+color:black;
+
+border:none; /* 🔥 remove grey edge */
+border-radius:16px;
+
+padding:6px 12px;
+
+font-family:inherit;
+font-weight:bold;
+font-size:clamp(11px, 1.3vw, 16px);
+white-space:nowrap;
+z-index:3;
+
+cursor:pointer;
+
+/* 🔥 STRONG GLOW */
+box-shadow:
+0 0 12px rgba(255,200,0,0.9),
+0 0 25px rgba(255,200,0,0.6);
+
+/* ✨ smooth */
+transition:all 0.2s ease;
+}
+
+.openBtn{
+animation:buttonGlow 1.2s infinite alternate;
+}
+
+@keyframes buttonGlow{
+0%{
+box-shadow:
+0 0 10px rgba(255,200,0,0.7),
+0 0 20px rgba(255,200,0,0.4);
+}
+100%{
+box-shadow:
+0 0 20px rgba(255,220,0,1),
+0 0 40px rgba(255,220,0,0.8);
+}
+}
+
+
+.openBtn:hover{
+transform:scale(1.1);
+}
+
+
+
+/* ===================================================== */
+/* 🪟 RESULT POPUP — CLEAN FINAL */
+/* ===================================================== */
+
+.result-popup{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+z-index:999;
+pointer-events:none;
+}
+
+/* 🟦 WHITE BOX */
+.result-box{
+background:white;
+
+width:85%;
+max-width:600px;
+
+padding:80px;
+
+border-radius:25px;
+
+text-align:center;
+
+box-shadow:0 25px 45px rgba(0,0,0,0.35);
+
+animation:popIn 0.3s ease;
+
+position:relative;
+z-index:2;
+}
+
+/* 🐾 EMOJI */
+.result-emoji{
+font-size:200px;
+line-height:1;
+animation:popIn 0.4s ease;
+}
+
+.result-emoji.winner{
+  font-size:240px;
+  animation:popBig 0.4s ease;
+}
+
+@keyframes popBig{
+  0%{transform:scale(0.6);}
+  60%{transform:scale(1.3);}
+  100%{transform:scale(1);}
+}
+
+/* 📝 TEXT */
+.result-text{
+font-size:48px;
+margin-top:20px;
+}
+
+/* ========================================== */
+/* 🏆 WINNER TEAM GLOW (HIDE & SEEK) */
+/* ========================================== */
+
+.result-box.dog-win{
+  border:4px solid #ff3b3b;
+  box-shadow:
+    0 0 25px #ff3b3b,
+    0 0 60px rgba(255,59,59,0.8),
+    0 0 100px rgba(255,59,59,0.6);
+}
+
+.result-box.tiger-win{
+  border:4px solid #2f80ff;
+  box-shadow:
+    0 0 25px #2f80ff,
+    0 0 60px rgba(47,128,255,0.8),
+    0 0 100px rgba(47,128,255,0.6);
+}
+
+/* ===================================================== */
+/* ✨ POP ANIMATION */
+/* ===================================================== */
+
+@keyframes popIn{
+0%{transform:scale(0.6);opacity:0;}
+100%{transform:scale(1);opacity:1;}
+}
+
+/* ===================================================== */
+/* 🎉 CONFETTI — FULL SCREEN */
+/* ===================================================== */
+
+.confetti{
+position:fixed;
+top:-20px;
+
+z-index:9999;
+
+animation:confettiFall linear forwards;
+
+will-change: transform, opacity;
+}
+
+@keyframes confettiFall{
+
+0%{
+transform:translate(0,0) rotate(0);
+opacity:1;
+}
+
+100%{
+transform:translate(var(--drift, 0), 100vh) rotate(720deg);
+opacity:0;
+}
+
+}
+
+.confetti.emoji{
+background:none !important;
+line-height:1;
+}
+
+/* ===================================================== */
+/* 💥 BURST CONFETTI */
+/* ===================================================== */
+
+.confetti.burst{
+position:fixed;
+z-index:9999;
+
+animation:burstMove ease-out forwards;
+}
+
+@keyframes burstMove{
+
+0%{
+transform:translate(0,0) scale(1);
+opacity:1;
+}
+
+100%{
+transform:translate(var(--x), var(--y)) scale(0.6) rotate(720deg);
+opacity:0;
+}
+
+}
+
+
+/* ===================================================== */
+/* 🎮 GAME ENGINE END */
+/* ===================================================== */
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===================================================== */
+/* 📱 RESPONSIVE */
+/* ===================================================== */
+
+@media (max-width:1000px){
+
+#game-container{
+flex-direction:column;
+align-items:center;
+}
+
+#left-panel,
+#right-panel{
+width:90%;
+}
+
+.letter-btn{
+width:100px;
+font-size:3rem;
+}
+
+}
+
+
+/* ===================================================== */
+/* ✨ OPEN BUTTON BURST (little emojis fly out of a tile) */
+/* ===================================================== */
+
+#fxLayer{
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:9998;
+overflow:hidden;
+}
+
+.tile-fx{
+position:absolute;
+font-size:34px;
+transform:translate(-50%,-50%) scale(0.3);
+animation:tileFx 1s cubic-bezier(.17,.84,.44,1) forwards;
+}
+
+@keyframes tileFx{
+0%{transform:translate(-50%,-50%) scale(0.3) rotate(0);opacity:1;}
+70%{opacity:1;}
+100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2) rotate(200deg);opacity:0;}
+}
+
+/* tile while it is opening (default = forest leaf shake) */
+.tile.opening{
+animation:leafShake 0.7s ease-in-out;
+z-index:2;
+}
+
+@keyframes leafShake{
+0%,100%{transform:rotate(0) scale(1);}
+20%{transform:rotate(-8deg) scale(1.08);}
+40%{transform:rotate(8deg) scale(1.12);}
+60%{transform:rotate(-6deg) scale(1.1);}
+80%{transform:rotate(4deg) scale(1.05);}
+}
+
+
+
+/* ===================================================== */
+/* 🎨 THEMES — each one is a different world             */
+/* ===================================================== */
+
+
+/* ---------- 🌲 FOREST (original look) ---------- */
+
+body[data-theme="forest"]{ --page-bg:#e9f6ff; }
+
+
+/* ---------- 🏖️ BEACH ---------- */
+
+body[data-theme="beach"]{ --page-bg:#e6fbff; }
+
+body[data-theme="beach"] .tile{
+background:
+radial-gradient(circle at 25% 30%, rgba(180,130,60,0.25) 2px, transparent 3px),
+radial-gradient(circle at 70% 65%, rgba(180,130,60,0.25) 2px, transparent 3px),
+radial-gradient(circle at 45% 80%, rgba(180,130,60,0.2) 2px, transparent 3px),
+linear-gradient(180deg,#ffe9a8,#f3cf7a);
+border-color:#fff8e1;
+border-radius:16px;
+}
+
+body[data-theme="beach"] .deco.anim{ animation-name:waveBob; }
+
+@keyframes waveBob{
+0%,100%{transform:translateY(0) rotate(0);}
+25%{transform:translateY(-6px) rotate(-6deg);}
+50%{transform:translateY(0) rotate(0);}
+75%{transform:translateY(-6px) rotate(6deg);}
+}
+
+body[data-theme="beach"] .openBtn{
+background:linear-gradient(180deg,#5ee7f5,#00b4c8);
+color:white;
+text-shadow:0 1px 0 rgba(0,0,0,0.25);
+animation:glowBeach 1.2s infinite alternate;
+}
+
+@keyframes glowBeach{
+0%{box-shadow:0 0 10px rgba(0,200,220,0.7);}
+100%{box-shadow:0 0 22px rgba(0,220,240,1),0 0 40px rgba(0,220,240,0.7);}
+}
+
+body[data-theme="beach"] .tile.opening{ animation:digSand 0.7s ease-in-out; }
+
+@keyframes digSand{
+0%,100%{transform:translateY(0) scale(1);}
+20%{transform:translateY(6px) scale(1.05,0.92);}
+40%{transform:translateY(-4px) rotate(-4deg);}
+60%{transform:translateY(6px) scale(1.05,0.92);}
+80%{transform:translateY(-4px) rotate(4deg);}
+}
+
+
+/* ---------- 🍭 CANDY LAND ---------- */
+
+body[data-theme="candy"]{ --page-bg:#fff0f8; }
+
+body[data-theme="candy"] .tile{
+background:repeating-linear-gradient(45deg,#ff9ecf 0 12px,#ffc8e6 12px 24px);
+border:3px solid #fff;
+border-radius:22px;
+}
+
+body[data-theme="candy"] .deco.anim{ animation-name:jelly; }
+
+@keyframes jelly{
+0%,100%{transform:scale(1,1);}
+25%{transform:scale(1.15,0.85);}
+50%{transform:scale(0.9,1.12) translateY(-4px);}
+75%{transform:scale(1.05,0.95);}
+}
+
+body[data-theme="candy"] .openBtn{
+background:linear-gradient(180deg,#ff8fd0,#ff4fa3);
+color:white;
+border-radius:999px;
+text-shadow:0 1px 0 rgba(0,0,0,0.2);
+animation:glowCandy 1s infinite alternate;
+}
+
+@keyframes glowCandy{
+0%{box-shadow:0 0 10px rgba(255,80,170,0.6);}
+100%{box-shadow:0 0 22px rgba(255,120,200,1),0 0 40px rgba(255,120,200,0.7);}
+}
+
+body[data-theme="candy"] .tile.opening{ animation:jellySquish 0.7s ease-in-out; }
+
+@keyframes jellySquish{
+0%,100%{transform:scale(1,1);}
+20%{transform:scale(1.25,0.75);}
+40%{transform:scale(0.8,1.25);}
+60%{transform:scale(1.15,0.88);}
+80%{transform:scale(0.95,1.05);}
+}
+
+
+/* ---------- 🚀 SPACE ---------- */
+
+body[data-theme="space"]{ --page-bg:#1d2157; }
+body[data-theme="space"] #instructionText{ color:#fff; }
+
+body[data-theme="space"] .tile{
+background:
+radial-gradient(circle at 20% 25%, #fff 1px, transparent 2px),
+radial-gradient(circle at 75% 35%, #fff 1.5px, transparent 2.5px),
+radial-gradient(circle at 40% 75%, #fff 1px, transparent 2px),
+radial-gradient(circle at 85% 85%, #cde 1px, transparent 2px),
+linear-gradient(160deg,#4b3aa8,#1b2366);
+border-color:#8ab4ff;
+border-radius:14px;
+}
+
+body[data-theme="space"] .deco.anim{ animation-name:floatSpace; }
+
+@keyframes floatSpace{
+0%,100%{transform:translateY(0) rotate(0);}
+50%{transform:translateY(-8px) rotate(12deg);}
+}
+
+body[data-theme="space"] .openBtn{
+background:linear-gradient(180deg,#9b7bff,#5b3ce0);
+color:white;
+animation:glowSpace 1s infinite alternate;
+}
+
+@keyframes glowSpace{
+0%{box-shadow:0 0 10px rgba(0,229,255,0.6);}
+100%{box-shadow:0 0 24px rgba(0,229,255,1),0 0 44px rgba(150,120,255,0.8);}
+}
+
+body[data-theme="space"] .tile.opening{ animation:beamUp 0.7s ease-in-out; }
+
+@keyframes beamUp{
+0%{transform:scale(1);box-shadow:0 0 0 rgba(0,229,255,0);}
+50%{transform:scale(1.12);box-shadow:0 0 30px 10px rgba(0,229,255,0.9);}
+100%{transform:scale(1);box-shadow:0 0 0 rgba(0,229,255,0);}
+}
+
+
+/* ---------- ⛄ SNOWY ---------- */
+
+body[data-theme="snow"]{ --page-bg:#eaf6ff; }
+
+body[data-theme="snow"] .tile{
+background:
+radial-gradient(circle at 30% 30%, #fff 2px, transparent 3px),
+radial-gradient(circle at 70% 60%, #fff 2px, transparent 3px),
+linear-gradient(160deg,#ffffff,#c9e6ff);
+border-color:#a8d8ff;
+border-radius:16px;
+}
+
+body[data-theme="snow"] .deco.anim{ animation-name:snowSway; }
+
+@keyframes snowSway{
+0%,100%{transform:rotate(0) translateX(0);}
+25%{transform:rotate(-5deg) translateX(-3px);}
+75%{transform:rotate(5deg) translateX(3px);}
+}
+
+body[data-theme="snow"] .openBtn{
+background:linear-gradient(180deg,#e6f6ff,#8fd0ff);
+color:#0b4f8a;
+animation:glowSnow 1.2s infinite alternate;
+}
+
+@keyframes glowSnow{
+0%{box-shadow:0 0 10px rgba(140,200,255,0.7);}
+100%{box-shadow:0 0 22px rgba(170,220,255,1),0 0 40px rgba(255,255,255,0.9);}
+}
+
+body[data-theme="snow"] .tile.opening{ animation:shiver 0.7s linear; }
+
+@keyframes shiver{
+0%,100%{transform:translateX(0);}
+10%,30%,50%,70%,90%{transform:translateX(-4px);}
+20%,40%,60%,80%{transform:translateX(4px);}
+}
+
+
+/* ---------- 🚜 FARM ---------- */
+
+body[data-theme="farm"]{ --page-bg:#fdf6e3; }
+
+body[data-theme="farm"] .tile{
+background:repeating-linear-gradient(0deg,#f6d36b 0 8px,#eec24f 8px 16px);
+border-color:#c98b2b;
+border-radius:8px;
+}
+
+body[data-theme="farm"] .deco.anim{
+animation-name:farmSway;
+transform-origin:50% 90%;
+}
+
+@keyframes farmSway{
+0%,100%{transform:rotate(0);}
+25%{transform:rotate(-10deg);}
+75%{transform:rotate(10deg);}
+}
+
+body[data-theme="farm"] .openBtn{
+background:linear-gradient(180deg,#ef6b5b,#c9372a);
+color:white;
+border-radius:8px;
+animation:glowFarm 1.2s infinite alternate;
+}
+
+@keyframes glowFarm{
+0%{box-shadow:0 0 10px rgba(255,180,60,0.6);}
+100%{box-shadow:0 0 22px rgba(255,200,60,1),0 0 40px rgba(255,200,60,0.7);}
+}
+
+body[data-theme="farm"] .tile.opening{ animation:farmHop 0.7s ease-in-out; }
+
+@keyframes farmHop{
+0%,100%{transform:translateY(0);}
+30%{transform:translateY(-16px);}
+50%{transform:translateY(0) scale(1.06,0.94);}
+70%{transform:translateY(-8px);}
+}
+
+
+/* ---------- 🧩 TOY BOX (rainbow blocks) ---------- */
+
+body[data-theme="toys"]{ --page-bg:#f4f0ff; }
+
+body[data-theme="toys"] .tile{ border:3px solid #fff; border-radius:18px; }
+body[data-theme="toys"] .tile:nth-child(6n+1){ background:#ff6b6b; }
+body[data-theme="toys"] .tile:nth-child(6n+2){ background:#ffa94d; }
+body[data-theme="toys"] .tile:nth-child(6n+3){ background:#ffe066; }
+body[data-theme="toys"] .tile:nth-child(6n+4){ background:#69db7c; }
+body[data-theme="toys"] .tile:nth-child(6n+5){ background:#4dabf7; }
+body[data-theme="toys"] .tile:nth-child(6n+6){ background:#b197fc; }
+
+body[data-theme="toys"] .deco.anim{ animation-name:toyBounce; }
+
+@keyframes toyBounce{
+0%,100%{transform:translateY(0) scale(1,1);}
+40%{transform:translateY(-12px) scale(0.95,1.05);}
+60%{transform:translateY(0) scale(1.1,0.9);}
+}
+
+body[data-theme="toys"] .openBtn{
+background:linear-gradient(90deg,#ff6b6b,#ffa94d,#ffe066,#69db7c,#4dabf7,#b197fc);
+color:white;
+text-shadow:0 1px 2px rgba(0,0,0,0.4);
+}
+
+body[data-theme="toys"] .tile.opening{ animation:toySpin 0.7s ease-in-out; }
+
+@keyframes toySpin{
+0%{transform:rotate(0) scale(1);}
+50%{transform:rotate(180deg) scale(1.15);}
+100%{transform:rotate(360deg) scale(1);}
+}
+
+
+/* ---------- ☁️ SKY ---------- */
+
+body[data-theme="sky"]{ --page-bg:#e3f6ff; }
+
+body[data-theme="sky"] .tile{
+background:
+radial-gradient(ellipse 40% 22% at 35% 78%, rgba(255,255,255,0.9) 98%, transparent),
+radial-gradient(ellipse 30% 18% at 62% 74%, rgba(255,255,255,0.9) 98%, transparent),
+linear-gradient(180deg,#7cc8ff,#c4ebff);
+border-color:#fff;
+border-radius:20px;
+}
+
+body[data-theme="sky"] .deco.anim{ animation-name:skyDrift; }
+
+@keyframes skyDrift{
+0%,100%{transform:translate(0,0);}
+25%{transform:translate(-6px,-4px);}
+50%{transform:translate(0,-8px);}
+75%{transform:translate(6px,-4px);}
+}
+
+body[data-theme="sky"] .openBtn{
+background:linear-gradient(180deg,#fff59d,#ffd54f);
+color:#7a4b00;
+border-radius:999px;
+}
+
+body[data-theme="sky"] .tile.opening{ animation:poof 0.7s ease-out; }
+
+@keyframes poof{
+0%{transform:scale(1);opacity:1;}
+50%{transform:scale(1.25);opacity:0.6;}
+100%{transform:scale(1);opacity:1;}
+}
+
+/* opened tiles always go plain white in every theme */
+body .tile.revealed{
+background:#fff !important;
+}
+
+
+/* ===================================================== */
+/* 🔄 TILE FLIP (after the open effect, before popup)    */
+/* each theme sets --flip-half (which way it turns)      */
+/* ===================================================== */
+
+.tile.flip-out{
+animation:flipOut 0.32s ease-in forwards;
+z-index:2;
+}
+
+.tile.flip-in{
+animation:flipIn 0.52s cubic-bezier(.34,1.56,.64,1) forwards;
+background:#fff !important;
+font-size:clamp(46px, 5.5vw, 90px);
+z-index:2;
+}
+
+@keyframes flipOut{
+0%{transform:perspective(600px) rotateY(0) scale(1);}
+100%{transform:perspective(600px) var(--flip-half, rotateY(90deg)) scale(1.1);}
+}
+
+@keyframes flipIn{
+0%{transform:perspective(600px) var(--flip-half, rotateY(90deg)) scale(1.1);}
+70%{transform:perspective(600px) rotateY(0) scale(1.25);}
+100%{transform:perspective(600px) rotateY(0) scale(1);}
+}
+
+/* the wanted animal glows when its tile turns over */
+.tile.found-tile{
+box-shadow:0 0 0 4px var(--win1, #ffd700), 0 0 26px 8px var(--win-glow, rgba(255,215,0,0.8)) !important;
+}
+
+
+
+/* ===================================================== */
+/* 🌟 "FOUND IT!" POPUP — theme glitter border + shine   */
+/* ===================================================== */
+
+@property --ang{
+syntax:"<angle>";
+initial-value:0deg;
+inherits:false;
+}
+
+.result-box.found{
+border:10px solid transparent;
+background:
+linear-gradient(#fff,#fff) padding-box,
+conic-gradient(from var(--ang), var(--win1,#ffd700), var(--win2,#ff66cc), var(--win3,#3ecf5b), #fff, var(--win1,#ffd700), var(--win2,#ff66cc), var(--win3,#3ecf5b), var(--win1,#ffd700)) border-box;
+animation:popIn 0.3s ease, borderSpin 2s linear infinite;
+overflow:hidden;
+}
+
+.result-box.found.dog-win{
+box-shadow:0 0 0 4px #ff3b3b, 0 0 40px 10px var(--win-glow, rgba(255,215,0,0.8)), 0 25px 45px rgba(0,0,0,0.35);
+}
+
+.result-box.found.tiger-win{
+box-shadow:0 0 0 4px #2f80ff, 0 0 40px 10px var(--win-glow, rgba(255,215,0,0.8)), 0 25px 45px rgba(0,0,0,0.35);
+}
+
+@keyframes borderSpin{
+to{ --ang:360deg; }
+}
+
+/* shiny light sweeping across the box */
+.result-box.found::after{
+content:"";
+position:absolute;
+top:-50%;
+left:-60%;
+width:40%;
+height:200%;
+background:linear-gradient(90deg, transparent, rgba(255,255,255,0.85), transparent);
+transform:rotate(20deg);
+animation:shineSweep 1.6s ease-in-out infinite;
+pointer-events:none;
+}
+
+@keyframes shineSweep{
+0%{left:-60%;}
+60%,100%{left:130%;}
+}
+
+/* glitter dots inside the box */
+.result-box.found::before{
+content:"";
+position:absolute;
+inset:0;
+pointer-events:none;
+background:
+radial-gradient(circle at 10% 15%, var(--win1,#ffd700) 0 3px, transparent 4px),
+radial-gradient(circle at 88% 12%, var(--win2,#ff66cc) 0 3px, transparent 4px),
+radial-gradient(circle at 92% 80%, var(--win3,#3ecf5b) 0 3px, transparent 4px),
+radial-gradient(circle at 8% 85%, var(--win2,#ff66cc) 0 3px, transparent 4px),
+radial-gradient(circle at 50% 6%, var(--win3,#3ecf5b) 0 2px, transparent 3px),
+radial-gradient(circle at 50% 95%, var(--win1,#ffd700) 0 2px, transparent 3px);
+animation:dotTwinkle 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes dotTwinkle{
+from{opacity:0.25;}
+to{opacity:1;}
+}
+
+/* the animal in the popup bounces and glows */
+.result-box.found .result-emoji{
+filter:drop-shadow(0 0 12px var(--win1,#ffd700)) drop-shadow(0 0 28px var(--win-glow, rgba(255,215,0,0.8)));
+animation:popBig 0.4s ease, happyBounce 0.9s 0.4s ease-in-out infinite;
+position:relative;
+z-index:1;
+}
+
+@keyframes happyBounce{
+0%,100%{transform:translateY(0) rotate(0) scale(1);}
+25%{transform:translateY(-18px) rotate(-6deg) scale(1.06);}
+50%{transform:translateY(0) rotate(0) scale(1);}
+75%{transform:translateY(-18px) rotate(6deg) scale(1.06);}
+}
+
+.result-box.found .result-text{
+position:relative;
+z-index:1;
+font-weight:bold;
+color:var(--win-text, #222);
+}
+
+/* team winner popup is extra big */
+.result-box.champion{
+border-width:14px;
+}
+
+/* twinkling theme emojis round the edge of the popup */
+.glitter{
+position:absolute;
+transform:translate(-50%,-50%) scale(0);
+animation:glitterPop 1s ease-out forwards;
+}
+
+@keyframes glitterPop{
+0%{transform:translate(-50%,-50%) scale(0) rotate(0);opacity:0;}
+30%{transform:translate(-50%,-50%) scale(1.3) rotate(90deg);opacity:1;}
+100%{transform:translate(-50%,-50%) scale(0.2) rotate(200deg);opacity:0;}
+}
+
+
+
+
+
+/* ===================================================== */
+/* 🎨 FOUND-IT COLOURS + FLIP DIRECTION FOR EACH THEME   */
+/* ===================================================== */
+
+body[data-theme="forest"]{ --win1:#3ecf5b; --win2:#ffd84d; --win3:#a3e635; --win-glow:rgba(62,207,91,0.8); --win-text:#1b6b2c; }
+body[data-theme="beach"] { --win1:#00c2d1; --win2:#ffd166; --win3:#ff7f50; --win-glow:rgba(0,194,209,0.8); --win-text:#006d77; }
+body[data-theme="candy"] { --win1:#ff66cc; --win2:#b388ff; --win3:#7fdbff; --win-glow:rgba(255,102,204,0.85); --win-text:#c2187a; --flip-half:rotateY(90deg) rotateZ(10deg); }
+body[data-theme="space"] { --win1:#b388ff; --win2:#00e5ff; --win3:#ffd84d; --win-glow:rgba(0,229,255,0.85); --win-text:#4527a0; --flip-half:rotateX(90deg); }
+body[data-theme="snow"]  { --win1:#7fc8ff; --win2:#ffffff; --win3:#b9e3ff; --win-glow:rgba(127,200,255,0.9); --win-text:#0b4f8a; --flip-half:rotateX(90deg); }
+body[data-theme="farm"]  { --win1:#e53935; --win2:#ffd84d; --win3:#8bc34a; --win-glow:rgba(255,200,60,0.85); --win-text:#8b3a00; }
+body[data-theme="toys"]  { --win1:#ff6b6b; --win2:#4dabf7; --win3:#ffe066; --win-glow:rgba(255,170,77,0.85); --win-text:#5f3dc4; --flip-half:rotateY(90deg) rotateZ(-15deg); }
+body[data-theme="sky"]   { --win1:#ff5a5a; --win2:#ffd60a; --win3:#3cb4ff; --win-glow:rgba(60,180,255,0.8); --win-text:#1971c2; --flip-half:rotateX(90deg); }
+body[data-theme="sea"]   { --win1:#00b4d8; --win2:#7fffd4; --win3:#0077b6; --win-glow:rgba(0,180,216,0.85); --win-text:#03506f; --flip-half:rotateX(90deg); }
+body[data-theme="garden"]{ --win1:#ff8fab; --win2:#b5e48c; --win3:#ffd166; --win-glow:rgba(255,143,171,0.85); --win-text:#c9184a; }
+body[data-theme="fruit"] { --win1:#ff4d6d; --win2:#80ed99; --win3:#ffd60a; --win-glow:rgba(255,77,109,0.8); --win-text:#c1121f; --flip-half:rotateY(90deg) rotateZ(12deg); }
+
+
+
+/* ===================================================== */
+/* 🎨 7 MORE THEMES                                      */
+/* ===================================================== */
+
+
+/* ---------- 🪸 UNDER THE SEA ---------- */
+
+body[data-theme="sea"]{ --page-bg:#dff6ff; }
+
+body[data-theme="sea"] .tile{
+background:
+radial-gradient(circle at 20% 70%, rgba(255,255,255,0.45) 3px, transparent 4px),
+radial-gradient(circle at 30% 50%, rgba(255,255,255,0.35) 2px, transparent 3px),
+radial-gradient(circle at 78% 25%, rgba(255,255,255,0.4) 3px, transparent 4px),
+linear-gradient(180deg,#48cae4,#0077b6);
+border-color:#caf0f8;
+border-radius:18px;
+}
+
+body[data-theme="sea"] .deco.anim{ animation-name:swim; }
+
+@keyframes swim{
+0%,100%{transform:translate(0,0) rotate(0);}
+25%{transform:translate(-5px,-6px) rotate(-8deg);}
+50%{transform:translate(0,-10px) rotate(0);}
+75%{transform:translate(5px,-6px) rotate(8deg);}
+}
+
+body[data-theme="sea"] .openBtn{
+background:linear-gradient(180deg,#7fffd4,#00b4d8);
+color:#03506f;
+border-radius:999px;
+}
+
+body[data-theme="sea"] .tile.opening{ animation:bubbleWobble 0.7s ease-in-out; }
+
+@keyframes bubbleWobble{
+0%,100%{transform:scale(1);border-radius:18px;}
+25%{transform:scale(1.12,0.92);border-radius:40%;}
+50%{transform:scale(0.92,1.12);border-radius:50%;}
+75%{transform:scale(1.06,0.96);border-radius:35%;}
+}
+
+
+/* ---------- 🌷 FLOWER GARDEN ---------- */
+
+body[data-theme="garden"]{ --page-bg:#f2fbe9; }
+
+body[data-theme="garden"] .tile{
+background:
+radial-gradient(circle at 20% 20%, #ffc8dd 0 4px, transparent 5px),
+radial-gradient(circle at 80% 30%, #fff3b0 0 4px, transparent 5px),
+radial-gradient(circle at 30% 85%, #cdb4db 0 4px, transparent 5px),
+radial-gradient(circle at 85% 85%, #ffc8dd 0 3px, transparent 4px),
+linear-gradient(180deg,#b5e48c,#76c893);
+border-color:#fff;
+border-radius:50% 50% 16px 16px / 30% 30% 16px 16px;
+}
+
+body[data-theme="garden"] .deco.anim{ animation-name:bloomPulse; }
+
+@keyframes bloomPulse{
+0%,100%{transform:scale(1) rotate(0);}
+50%{transform:scale(1.15) rotate(15deg);}
+}
+
+body[data-theme="garden"] .openBtn{
+background:linear-gradient(180deg,#ffafcc,#ff6b9e);
+color:white;
+border-radius:999px;
+}
+
+body[data-theme="garden"] .tile.opening{ animation:bloomOpen 0.7s ease-in-out; }
+
+@keyframes bloomOpen{
+0%{transform:scale(1) rotate(0);}
+50%{transform:scale(1.18) rotate(-20deg);}
+100%{transform:scale(1) rotate(0);}
+}
+
+
+/* ---------- 🍉 FRUITY ---------- */
+
+body[data-theme="fruit"]{ --page-bg:#fff6ee; }
+
+body[data-theme="fruit"] .tile{ border:3px solid #fff; border-radius:50%; }
+body[data-theme="fruit"] .tile:nth-child(5n+1){ background:radial-gradient(circle at 35% 30%, #ff8fa3, #ff4d6d); }
+body[data-theme="fruit"] .tile:nth-child(5n+2){ background:radial-gradient(circle at 35% 30%, #ffc078, #ff922b); }
+body[data-theme="fruit"] .tile:nth-child(5n+3){ background:radial-gradient(circle at 35% 30%, #fff3a0, #ffd60a); }
+body[data-theme="fruit"] .tile:nth-child(5n+4){ background:radial-gradient(circle at 35% 30%, #b2f2bb, #51cf66); }
+body[data-theme="fruit"] .tile:nth-child(5n+5){ background:radial-gradient(circle at 35% 30%, #d0bfff, #9d4edd); }
+
+body[data-theme="fruit"] .deco.anim{ animation-name:fruitRoll; }
+
+@keyframes fruitRoll{
+0%,100%{transform:translateY(0) rotate(0);}
+30%{transform:translateY(-8px) rotate(-18deg);}
+60%{transform:translateY(0) rotate(18deg);}
+}
+
+body[data-theme="fruit"] .openBtn{
+background:linear-gradient(180deg,#8ce99a,#2f9e44);
+color:white;
+border-radius:999px;
+}
+
+body[data-theme="fruit"] .tile.opening{ animation:juicySquash 0.7s ease-in-out; }
+
+@keyframes juicySquash{
+0%,100%{transform:scale(1,1);}
+25%{transform:scale(1.2,0.8);}
+50%{transform:scale(0.85,1.2) translateY(-8px);}
+75%{transform:scale(1.08,0.94);}
+}
+
+
+/* win colours for the shaped variations */
+body[data-theme="starry"] { --win1:#ffd60a; --win2:#b388ff; --win3:#7fdbff; --win-glow:rgba(255,214,10,0.9); --win-text:#3c096c; --flip-half:rotateY(90deg) rotateZ(36deg); }
+body[data-theme="honey"]  { --win1:#ffb703; --win2:#8ac926; --win3:#fb8500; --win-glow:rgba(255,183,3,0.9); --win-text:#9c4a00; }
+body[data-theme="hearts"] { --win1:#ff4d8d; --win2:#c77dff; --win3:#ffc2d1; --win-glow:rgba(255,77,141,0.85); --win-text:#c9184a; --flip-half:rotateY(90deg) rotateZ(-12deg); }
+body[data-theme="bubbles"]{ --win1:#48cae4; --win2:#b8f2e6; --win3:#a0c4ff; --win-glow:rgba(72,202,228,0.9); --win-text:#03506f; --flip-half:rotateX(90deg); }
+body[data-theme="blossom"]{ --win1:#ff8fab; --win2:#b9fbc0; --win3:#fff3b0; --win-glow:rgba(255,143,171,0.9); --win-text:#c9184a; --flip-half:rotateY(90deg) rotateZ(36deg); }
+body[data-theme="cloudland"]{ --win1:#a2d2ff; --win2:#ffafcc; --win3:#fdffb6; --win-glow:rgba(162,210,255,0.9); --win-text:#1d4e89; --flip-half:rotateX(90deg); }
+body[data-theme="autumn"] { --win1:#f4a261; --win2:#e76f51; --win3:#e9c46a; --win-glow:rgba(244,162,97,0.9); --win-text:#9c4a00; --flip-half:rotateY(90deg) rotateZ(-20deg); }
+body[data-theme="sunny"]  { --win1:#ffc300; --win2:#ff5d8f; --win3:#3bceac; --win-glow:rgba(255,195,0,0.9); --win-text:#b35c00; --flip-half:rotateY(90deg) rotateZ(30deg); }
+body[data-theme="gems"]   { --win1:#ff5c8a; --win2:#4cc9f0; --win3:#b388ff; --win-glow:rgba(76,201,240,0.9); --win-text:#7209b7; --flip-half:rotateY(90deg) rotateZ(-20deg); }
+body[data-theme="donuts"] { --win1:#ff8fab; --win2:#ffd166; --win3:#06d6a0; --win-glow:rgba(255,143,171,0.9); --win-text:#8338ec; --flip-half:rotateX(90deg) rotateZ(40deg); }
+body[data-theme="clover"] { --win1:#38b000; --win2:#ffd60a; --win3:#9ef01a; --win-glow:rgba(56,176,0,0.85); --win-text:#2b7a0b; --flip-half:rotateY(90deg) rotateZ(45deg); }
+body[data-theme="balloons"]{ --win1:#ff595e; --win2:#ffca3a; --win3:#1982c4; --win-glow:rgba(255,202,58,0.9); --win-text:#6a4c93; --flip-half:rotateX(90deg); }
+body[data-theme="moon"]   { --win1:#ffe66d; --win2:#bdb2ff; --win3:#a0c4ff; --win-glow:rgba(255,230,109,0.9); --win-text:#3a0ca3; --flip-half:rotateY(90deg) rotateZ(-30deg); }
+body[data-theme="neon"]   { --win1:#ff00e6; --win2:#00f5ff; --win3:#39ff14; --win-glow:rgba(0,245,255,0.9); --win-text:#7a00b8; --flip-half:rotateY(90deg) rotateZ(45deg); }
+
+
+
+/* ===================================================== */
+/* 🔷 FUN-SHAPED TILES                                   */
+/* the shape is drawn by .tile::before, so the glow      */
+/* follows the shape (star, honeycomb, heart, bubble)    */
+/* ===================================================== */
+
+body[data-shape] .tile{
+isolation:isolate;
+background:transparent !important;
+border-color:transparent !important;
+box-shadow:none !important;
+}
+
+body[data-shape] .tile::before{
+content:"";
+position:absolute;
+inset:2px;
+background:var(--shape-bg);
+clip-path:var(--shape-clip);
+-webkit-clip-path:var(--shape-clip);
+z-index:-1;
+transition:background 0.3s;
+}
+
+body[data-shape] .tile .deco{
+position:relative;
+z-index:1;
+font-size:var(--shape-emoji, 1em);
+}
+
+/* team glow follows the shape */
+body[data-shape] .tile.selected.dog{
+filter:drop-shadow(0 0 4px #ff3b3b) drop-shadow(0 0 10px #ff3b3b);
+}
+body[data-shape] .tile.selected.tiger{
+filter:drop-shadow(0 0 4px #2f80ff) drop-shadow(0 0 10px #2f80ff);
+}
+body[data-shape] .tile.found-tile{
+filter:drop-shadow(0 0 5px var(--win1)) drop-shadow(0 0 14px var(--win1));
+}
+
+/* opened / flipping: the shape turns white */
+body[data-shape] .tile.revealed,
+body[data-shape] .tile.flip-in{
+background:transparent !important;
+}
+body[data-shape] .tile.revealed::before,
+body[data-shape] .tile.flip-in::before{
+background:#fff;
+}
+body[data-shape] .tile.revealed,
+body[data-shape] .tile.flip-in{
+font-size:var(--shape-reveal, clamp(40px,5vw,80px));
+}
+body[data-shape] .tile.revealed{
+position:relative;
+}
+
+/* the open button sits on top of the shape */
+body[data-shape] .openBtn{ z-index:3; }
+
+/* shapes */
+body[data-shape="star"]{
+--shape-clip:polygon(50% 0%, 62% 34%, 98% 35%, 69% 57%, 79% 92%, 50% 71%, 21% 92%, 31% 57%, 2% 35%, 38% 34%);
+--shape-emoji:0.62em;
+--shape-reveal:clamp(26px,3.2vw,52px);
+}
+body[data-shape="hex"]{
+--shape-clip:polygon(25% 4%, 75% 4%, 99% 50%, 75% 96%, 25% 96%, 1% 50%);
+--shape-emoji:0.85em;
+}
+body[data-shape="heart"]{
+--shape-clip:polygon(50% 96%, 10% 58%, 2% 40%, 3% 22%, 12% 9%, 26% 4%, 40% 8%, 50% 20%, 60% 8%, 74% 4%, 88% 9%, 97% 22%, 98% 40%, 90% 58%);
+--shape-emoji:0.7em;
+--shape-reveal:clamp(30px,3.6vw,58px);
+}
+body[data-shape="bubble"]{
+--shape-clip:circle(48% at 50% 50%);
+--shape-emoji:0.85em;
+}
+body[data-shape="flower"]{
+--shape-clip:polygon(50% 4%, 56% 7%, 60% 16%, 61% 26%, 61% 34%, 62% 38%, 66% 38%, 74% 35%, 84% 33%, 93% 34%, 98% 39%, 97% 45%, 90% 52%, 81% 56%, 73% 59%, 69% 61%, 71% 64%, 76% 71%, 81% 80%, 83% 89%, 80% 95%, 73% 96%, 65% 92%, 58% 84%, 53% 77%, 50% 75%, 47% 77%, 42% 84%, 35% 92%, 27% 96%, 20% 95%, 17% 89%, 19% 80%, 24% 71%, 29% 64%, 31% 61%, 27% 59%, 19% 56%, 10% 52%, 3% 45%, 2% 39%, 7% 34%, 16% 33%, 26% 35%, 34% 38%, 38% 38%, 39% 34%, 39% 26%, 40% 16%, 44% 7%);
+--shape-emoji:0.62em;
+--shape-reveal:clamp(28px,3.4vw,54px);
+}
+body[data-shape="cloud"]{
+--shape-clip:polygon(50% 12%, 55% 13%, 60% 14%, 64% 16%, 68% 19%, 71% 22%, 74% 26%, 76% 30%, 78% 34%, 83% 36%, 89% 39%, 94% 44%, 97% 50%, 98% 56%, 97% 63%, 95% 69%, 91% 73%, 85% 77%, 79% 79%, 75% 83%, 70% 86%, 65% 87%, 60% 88%, 55% 87%, 50% 86%, 45% 87%, 40% 88%, 35% 87%, 30% 84%, 26% 81%, 20% 80%, 13% 78%, 8% 74%, 4% 69%, 2% 63%, 2% 56%, 4% 50%, 7% 44%, 12% 40%, 19% 37%, 22% 34%, 23% 30%, 26% 26%, 28% 22%, 32% 19%, 36% 16%, 40% 14%, 45% 13%);
+--shape-emoji:0.7em;
+--shape-reveal:clamp(30px,3.6vw,58px);
+}
+body[data-shape="leaf"]{
+--shape-clip:polygon(97% 3%, 97% 4%, 98% 8%, 98% 14%, 98% 21%, 97% 30%, 95% 39%, 92% 49%, 87% 58%, 81% 66%, 74% 74%, 66% 81%, 58% 87%, 49% 92%, 39% 95%, 30% 97%, 21% 98%, 14% 98%, 8% 98%, 4% 97%, 3% 97%, 3% 96%, 2% 92%, 2% 86%, 2% 79%, 3% 70%, 5% 61%, 8% 51%, 13% 42%, 19% 34%, 26% 26%, 34% 19%, 42% 13%, 51% 8%, 61% 5%, 70% 3%, 79% 2%, 86% 2%, 92% 2%, 96% 3%);
+--shape-emoji:0.62em;
+--shape-reveal:clamp(28px,3.4vw,54px);
+}
+body[data-shape="sun"]{
+--shape-clip:polygon(50% 2%, 56% 8%, 59% 15%, 66% 11%, 74% 8%, 76% 16%, 76% 24%, 84% 24%, 92% 26%, 89% 34%, 85% 41%, 92% 44%, 98% 50%, 92% 56%, 85% 59%, 89% 66%, 92% 74%, 84% 76%, 76% 76%, 76% 84%, 74% 92%, 66% 89%, 59% 85%, 56% 92%, 50% 98%, 44% 92%, 41% 85%, 34% 89%, 26% 92%, 24% 84%, 24% 76%, 16% 76%, 8% 74%, 11% 66%, 15% 59%, 8% 56%, 2% 50%, 8% 44%, 15% 41%, 11% 34%, 8% 26%, 16% 24%, 24% 24%, 24% 16%, 26% 8%, 34% 11%, 41% 15%, 44% 8%);
+--shape-emoji:0.75em;
+}
+
+
+
+/* ---------- 🌟 STARRY SPACE (space, star tiles) ---------- */
+
+body[data-theme="starry"]{
+--page-bg:#241a5c;
+--shape-bg:linear-gradient(160deg,#fff3a0,#ffc300 60%,#ff9f1c);
+}
+body[data-theme="starry"] #instructionText{ color:#fff; }
+
+body[data-theme="starry"] .deco.anim{ animation-name:starSpin; }
+
+@keyframes starSpin{
+0%,100%{transform:rotate(0) scale(1);}
+50%{transform:rotate(20deg) scale(1.15);}
+}
+
+body[data-theme="starry"] .openBtn{
+background:linear-gradient(180deg,#b388ff,#6a3de8);
+color:#fff3a0;
+}
+
+body[data-theme="starry"] .tile.opening{ animation:starTwirl 0.7s ease-in-out; }
+
+@keyframes starTwirl{
+0%{transform:rotate(0) scale(1);}
+50%{transform:rotate(144deg) scale(1.2);}
+100%{transform:rotate(360deg) scale(1);}
+}
+
+
+/* ---------- 🌻 SUNFLOWER HONEYCOMB (garden, hexagon tiles) ---------- */
+
+body[data-theme="honey"]{
+--page-bg:#fff8e1;
+--shape-bg:
+radial-gradient(circle at 50% 50%, rgba(255,255,255,0.35) 0 30%, transparent 31%),
+linear-gradient(160deg,#ffd60a,#ffb703);
+}
+
+body[data-theme="honey"] .deco.anim{ animation-name:honeyWobble; }
+
+@keyframes honeyWobble{
+0%,100%{transform:rotate(0) scale(1);}
+25%{transform:rotate(-10deg) scale(1.08);}
+75%{transform:rotate(10deg) scale(1.08);}
+}
+
+body[data-theme="honey"] .openBtn{
+background:linear-gradient(180deg,#8ac926,#55a630);
+color:#fff;
+}
+
+body[data-theme="honey"] .tile.opening{ animation:honeyDrip 0.7s ease-in-out; }
+
+@keyframes honeyDrip{
+0%,100%{transform:scale(1,1) translateY(0);}
+30%{transform:scale(0.92,1.12) translateY(6px);}
+60%{transform:scale(1.1,0.92) translateY(-4px);}
+}
+
+
+/* ---------- 💝 CANDY HEARTS (candy, heart tiles) ---------- */
+
+body[data-theme="hearts"]{
+--page-bg:#fff0f6;
+--shape-bg:linear-gradient(160deg,#ffafcc,#ff4d8d);
+}
+body[data-theme="hearts"] .tile:nth-child(3n+2){ --shape-bg:linear-gradient(160deg,#e7c6ff,#c77dff); }
+body[data-theme="hearts"] .tile:nth-child(3n+3){ --shape-bg:linear-gradient(160deg,#ffd6e0,#ff8fab); }
+
+body[data-theme="hearts"] .deco.anim{ animation-name:heartBeat; }
+
+@keyframes heartBeat{
+0%,100%{transform:scale(1);}
+15%{transform:scale(1.18);}
+30%{transform:scale(1);}
+45%{transform:scale(1.12);}
+}
+
+body[data-theme="hearts"] .openBtn{
+background:linear-gradient(180deg,#ff8fab,#ff4d8d);
+color:#fff;
+border-radius:999px;
+}
+
+body[data-theme="hearts"] .tile.opening{ animation:heartPump 0.7s ease-in-out; }
+
+@keyframes heartPump{
+0%,100%{transform:scale(1);}
+20%{transform:scale(1.25);}
+40%{transform:scale(0.95);}
+60%{transform:scale(1.2);}
+80%{transform:scale(1);}
+}
+
+
+/* ---------- 🫧 BUBBLE SEA (sea, bubble tiles) ---------- */
+
+body[data-theme="bubbles"]{
+--page-bg:#e0f7ff;
+--shape-bg:
+radial-gradient(circle at 32% 28%, rgba(255,255,255,0.95) 0 9%, transparent 10%),
+radial-gradient(circle at 40% 38%, rgba(255,255,255,0.6) 0 4%, transparent 5%),
+radial-gradient(circle at 50% 50%, rgba(173,232,244,0.6) 0 55%, rgba(72,202,228,0.95) 70%, #0096c7 100%);
+}
+
+body[data-theme="bubbles"] .deco.anim{ animation-name:bubbleRise; }
+
+@keyframes bubbleRise{
+0%,100%{transform:translateY(0) scale(1);}
+50%{transform:translateY(-8px) scale(1.06);}
+}
+
+body[data-theme="bubbles"] .openBtn{
+background:linear-gradient(180deg,#90e0ef,#0096c7);
+color:#fff;
+border-radius:999px;
+}
+
+body[data-theme="bubbles"] .tile.opening{ animation:bubblePop 0.7s ease-in-out; }
+
+@keyframes bubblePop{
+0%{transform:scale(1);}
+60%{transform:scale(1.3);opacity:0.7;}
+75%{transform:scale(0.85);opacity:1;}
+100%{transform:scale(1);}
+}
+
+
+
+/* ---------- 🌸 BLOSSOM FLOWERS (garden, flower tiles) ---------- */
+
+body[data-theme="blossom"]{
+--page-bg:#f3fbea;
+--shape-bg:radial-gradient(circle at 50% 50%, #fff3b0 0 18%, #ffc8dd 19%, #ff8fab 100%);
+}
+body[data-theme="blossom"] .tile:nth-child(3n+2){ --shape-bg:radial-gradient(circle at 50% 50%, #fff3b0 0 18%, #e7c6ff 19%, #b388ff 100%); }
+body[data-theme="blossom"] .tile:nth-child(3n+3){ --shape-bg:radial-gradient(circle at 50% 50%, #ffd166 0 18%, #ffffff 19%, #ffe5ec 100%); }
+
+body[data-theme="blossom"] .deco.anim{ animation-name:bloomPulse; }
+
+body[data-theme="blossom"] .openBtn{
+background:linear-gradient(180deg,#b9fbc0,#52b788);
+color:#fff;
+border-radius:999px;
+}
+
+body[data-theme="blossom"] .tile.opening{ animation:petalSpin 0.7s ease-in-out; }
+
+@keyframes petalSpin{
+0%{transform:rotate(0) scale(1);}
+50%{transform:rotate(72deg) scale(1.2);}
+100%{transform:rotate(144deg) scale(1);}
+}
+
+
+/* ---------- ☁️ CLOUD LAND (sky, cloud tiles) ---------- */
+
+body[data-theme="cloudland"]{
+--page-bg:#9fd8ff;
+--shape-bg:linear-gradient(180deg,#ffffff 0%,#ffffff 55%,#e3f2ff 100%);
+}
+body[data-theme="cloudland"] .tile:nth-child(4n+2){ --shape-bg:linear-gradient(180deg,#fff0f6,#ffd6e7); }
+body[data-theme="cloudland"] .tile:nth-child(4n+4){ --shape-bg:linear-gradient(180deg,#fffde7,#fff3b0); }
+
+body[data-theme="cloudland"] .deco.anim{ animation-name:skyDrift; }
+
+body[data-theme="cloudland"] .openBtn{
+background:linear-gradient(180deg,#a2d2ff,#4d96ff);
+color:#fff;
+border-radius:999px;
+}
+
+body[data-theme="cloudland"] .tile.opening{ animation:cloudPuff 0.7s ease-in-out; }
+
+@keyframes cloudPuff{
+0%,100%{transform:scale(1) translateY(0);}
+30%{transform:scale(1.15,0.92) translateY(4px);}
+60%{transform:scale(0.95,1.12) translateY(-10px);}
+}
+
+
+/* ---------- 🍂 AUTUMN LEAVES (forest, leaf tiles) ---------- */
+
+body[data-theme="autumn"]{
+--page-bg:#fff4e6;
+--shape-bg:
+linear-gradient(135deg, transparent 0 48%, rgba(120,50,0,0.35) 48% 52%, transparent 52%),
+linear-gradient(160deg,#ffb347,#e76f51);
+}
+body[data-theme="autumn"] .tile:nth-child(3n+2){ --shape-bg:linear-gradient(135deg, transparent 0 48%, rgba(120,50,0,0.35) 48% 52%, transparent 52%), linear-gradient(160deg,#ffd166,#f4a261); }
+body[data-theme="autumn"] .tile:nth-child(3n+3){ --shape-bg:linear-gradient(135deg, transparent 0 48%, rgba(80,40,0,0.35) 48% 52%, transparent 52%), linear-gradient(160deg,#ee9b00,#bb3e03); }
+
+body[data-theme="autumn"] .deco.anim{ animation-name:leafFlutter; }
+
+@keyframes leafFlutter{
+0%,100%{transform:rotate(0) translate(0,0);}
+25%{transform:rotate(-12deg) translate(-3px,-4px);}
+75%{transform:rotate(12deg) translate(3px,-4px);}
+}
+
+body[data-theme="autumn"] .openBtn{
+background:linear-gradient(180deg,#bc6c25,#7f4f24);
+color:#fff3dc;
+}
+
+body[data-theme="autumn"] .tile.opening{ animation:leafTwirl 0.7s ease-in-out; }
+
+@keyframes leafTwirl{
+0%{transform:rotate(0) translateY(0);}
+40%{transform:rotate(-25deg) translateY(-8px) scale(1.1);}
+70%{transform:rotate(20deg) translateY(4px);}
+100%{transform:rotate(0) translateY(0);}
+}
+
+
+/* ---------- ☀️ SUNNY BEACH (beach, sun tiles) ---------- */
+
+body[data-theme="sunny"]{
+--page-bg:#e6f9ff;
+--shape-bg:radial-gradient(circle at 50% 50%, #fff3a0 0 35%, #ffd60a 55%, #ff9f1c 100%);
+}
+
+body[data-theme="sunny"] .deco.anim{ animation-name:waveBob; }
+
+body[data-theme="sunny"] .openBtn{
+background:linear-gradient(180deg,#3bceac,#0ead69);
+color:#fff;
+border-radius:999px;
+}
+
+body[data-theme="sunny"] .tile.opening{ animation:sunSpin 0.7s ease-in-out; }
+
+@keyframes sunSpin{
+0%{transform:rotate(0) scale(1);}
+50%{transform:rotate(90deg) scale(1.2);}
+100%{transform:rotate(180deg) scale(1);}
+}
+
+
+
+/* ===================================================== */
+/* 🔷 6 MORE SHAPES                                      */
+/* ===================================================== */
+
+body[data-shape="gem"]{
+--shape-clip:polygon(22% 10%, 78% 10%, 98% 36%, 50% 96%, 2% 36%);
+--shape-emoji:0.62em;
+--shape-reveal:clamp(26px,3.2vw,52px);
+}
+body[data-shape="diamond"]{
+--shape-clip:polygon(50% 2%, 98% 50%, 50% 98%, 2% 50%);
+--shape-emoji:0.62em;
+--shape-reveal:clamp(26px,3.2vw,52px);
+}
+body[data-shape="clover"]{
+--shape-clip:polygon(76% 50%, 86% 54%, 92% 58%, 95% 64%, 97% 70%, 98% 76%, 97% 81%, 95% 87%, 91% 91%, 87% 95%, 81% 97%, 76% 98%, 70% 97%, 64% 95%, 58% 92%, 54% 86%, 50% 76%, 46% 86%, 42% 92%, 36% 95%, 30% 97%, 24% 98%, 19% 97%, 13% 95%, 9% 91%, 5% 87%, 3% 81%, 2% 76%, 3% 70%, 5% 64%, 8% 58%, 14% 54%, 24% 50%, 14% 46%, 8% 42%, 5% 36%, 3% 30%, 2% 24%, 3% 19%, 5% 13%, 9% 9%, 13% 5%, 19% 3%, 24% 2%, 30% 3%, 36% 5%, 42% 8%, 46% 14%, 50% 24%, 54% 14%, 58% 8%, 64% 5%, 70% 3%, 76% 2%, 81% 3%, 87% 5%, 91% 9%, 95% 13%, 97% 19%, 98% 24%, 97% 30%, 95% 36%, 92% 42%, 86% 46%);
+--shape-emoji:0.68em;
+--shape-reveal:clamp(28px,3.4vw,54px);
+}
+body[data-shape="balloon"]{
+--shape-clip:polygon(50% 2%, 54% 2%, 58% 3%, 62% 4%, 66% 6%, 70% 9%, 73% 12%, 76% 15%, 79% 19%, 81% 23%, 83% 27%, 85% 32%, 86% 36%, 87% 41%, 87% 46%, 86% 51%, 84% 56%, 82% 61%, 80% 66%, 78% 70%, 75% 74%, 72% 78%, 69% 81%, 66% 84%, 63% 86%, 60% 88%, 56% 90%, 53% 90%, 54% 91%, 56% 98%, 44% 98%, 46% 91%, 47% 90%, 44% 90%, 40% 88%, 37% 86%, 34% 84%, 31% 81%, 28% 78%, 25% 74%, 22% 70%, 20% 66%, 18% 61%, 16% 56%, 14% 51%, 13% 46%, 13% 41%, 14% 36%, 15% 32%, 17% 27%, 19% 23%, 21% 19%, 24% 15%, 27% 12%, 30% 9%, 34% 6%, 38% 4%, 42% 3%, 46% 2%);
+--shape-emoji:0.7em;
+--shape-reveal:clamp(28px,3.4vw,54px);
+}
+body[data-shape="moon"]{
+--shape-clip:polygon(96% 71%, 93% 75%, 90% 80%, 87% 83%, 83% 87%, 79% 90%, 75% 92%, 70% 95%, 66% 96%, 61% 97%, 56% 98%, 51% 98%, 46% 98%, 41% 97%, 36% 95%, 31% 93%, 27% 91%, 23% 88%, 19% 85%, 16% 81%, 13% 77%, 10% 73%, 8% 68%, 6% 63%, 5% 58%, 5% 53%, 4% 48%, 5% 43%, 6% 38%, 7% 34%, 9% 29%, 12% 25%, 15% 20%, 18% 17%, 22% 13%, 26% 10%, 30% 8%, 34% 5%, 39% 4%, 44% 3%, 49% 2%, 54% 2%, 57% 3%, 53% 5%, 50% 7%, 47% 10%, 44% 13%, 41% 16%, 39% 20%, 38% 23%, 36% 27%, 35% 31%, 35% 35%, 35% 39%, 35% 43%, 36% 48%, 37% 51%, 39% 55%, 41% 59%, 43% 62%, 46% 65%, 49% 68%, 52% 71%, 56% 73%, 59% 75%, 63% 76%, 67% 77%, 71% 77%, 75% 77%, 80% 77%, 84% 76%, 87% 75%, 91% 73%, 95% 71%);
+--shape-emoji:0.6em;
+--shape-reveal:clamp(26px,3.2vw,50px);
+}
+/* donut: a circle with a hole in the middle */
+body[data-shape="donut"]{
+--shape-clip:circle(48% at 50% 50%);
+--shape-emoji:0.62em;
+--shape-reveal:clamp(26px,3.2vw,50px);
+}
+body[data-shape="donut"] .tile::before{
+-webkit-mask:radial-gradient(circle, transparent 0 19%, #000 20%);
+mask:radial-gradient(circle, transparent 0 19%, #000 20%);
+}
+body[data-shape="donut"] .tile.revealed::before,
+body[data-shape="donut"] .tile.flip-in::before{
+-webkit-mask:none;
+mask:none;
+}
+
+
+
+/* ===================================================== */
+/* 🌀 SHAPED TILES MOVE IN THEIR PLACE                   */
+/* JS gives each tile its own start time, speed and      */
+/* direction, so they never all move together            */
+/* ===================================================== */
+
+body[data-shape] .tile.tmove:not(.selected):not(.opening):not(.flip-out):not(.flip-in):not(.revealed){
+animation:var(--tile-anim, none) calc(var(--tile-dur, 3s) * var(--tspeed, 1)) var(--tile-ease, ease-in-out) var(--tdelay, 0s) infinite var(--tdir, normal);
+}
+
+/* sparkle / glow / rainbow on the shape itself */
+body[data-shape] .tile.tmove:not(.revealed):not(.flip-in)::before{
+animation:var(--shine-anim, none) calc(var(--shine-dur, 2.5s) * var(--tspeed, 1)) ease-in-out var(--tdelay, 0s) infinite;
+}
+
+@keyframes tileSpin{ to{ transform:rotate(360deg); } }
+@keyframes tileWiggle{
+0%,100%{transform:rotate(0);}
+25%{transform:rotate(-7deg);}
+75%{transform:rotate(7deg);}
+}
+@keyframes tileBeat{
+0%,100%{transform:scale(1);}
+15%{transform:scale(1.1);}
+30%{transform:scale(1);}
+45%{transform:scale(1.06);}
+}
+@keyframes tileFloat{
+0%,100%{transform:translateY(0) rotate(0);}
+50%{transform:translateY(-7px) rotate(3deg);}
+}
+@keyframes tileDrift{
+0%,100%{transform:translateX(0);}
+50%{transform:translateX(6px) translateY(-2px);}
+}
+@keyframes tileTwinkle{
+0%,100%{transform:scale(1) rotate(0);}
+50%{transform:scale(1.07) rotate(-4deg);}
+}
+@keyframes tileBounce{
+0%,100%{transform:translateY(0) scale(1,1);}
+40%{transform:translateY(-8px) scale(0.96,1.04);}
+60%{transform:translateY(0) scale(1.06,0.94);}
+}
+@keyframes tileRock{
+0%,100%{transform:rotate(-12deg);}
+50%{transform:rotate(12deg);}
+}
+@keyframes tileZap{
+0%,100%{transform:scale(1);}
+10%{transform:scale(1.05) translateX(-1px);}
+20%{transform:scale(1) translateX(1px);}
+30%{transform:scale(1.04);}
+40%{transform:scale(1);}
+}
+
+@keyframes shineTwinkle{
+0%,100%{filter:brightness(1);}
+50%{filter:brightness(1.35) saturate(1.2);}
+}
+@keyframes glowPulse{
+0%,100%{filter:brightness(1) saturate(1);}
+50%{filter:brightness(1.18) saturate(1.3);}
+}
+@keyframes rainbowShimmer{
+0%{filter:hue-rotate(0deg) brightness(1.05);}
+50%{filter:hue-rotate(180deg) brightness(1.25);}
+100%{filter:hue-rotate(360deg) brightness(1.05);}
+}
+@keyframes electricPulse{
+0%,100%{filter:brightness(1) saturate(1);}
+8%{filter:brightness(1.9) saturate(1.6);}
+16%{filter:brightness(1);}
+24%{filter:brightness(1.6) saturate(1.5);}
+40%{filter:brightness(1);}
+}
+
+/* how each shaped theme moves */
+body[data-theme="starry"]   { --tile-anim:tileSpin;    --tile-dur:9s;   --tile-ease:linear; --shine-anim:shineTwinkle; --shine-dur:1.8s; }
+body[data-theme="honey"]    { --tile-anim:tileWiggle;  --tile-dur:2.6s; --shine-anim:glowPulse;    --shine-dur:2.2s; }
+body[data-theme="hearts"]   { --tile-anim:tileBeat;    --tile-dur:1.6s; --shine-anim:glowPulse;    --shine-dur:1.6s; }
+body[data-theme="bubbles"]  { --tile-anim:tileFloat;   --tile-dur:3s;   --shine-anim:rainbowShimmer; --shine-dur:4s; }
+body[data-theme="blossom"]  { --tile-anim:tileSpin;    --tile-dur:14s;  --tile-ease:linear; --shine-anim:glowPulse; --shine-dur:2.6s; }
+body[data-theme="cloudland"]{ --tile-anim:tileDrift;   --tile-dur:4s;   }
+body[data-theme="autumn"]   { --tile-anim:tileWiggle;  --tile-dur:2.2s; --shine-anim:glowPulse;    --shine-dur:3s; }
+body[data-theme="sunny"]    { --tile-anim:tileSpin;    --tile-dur:12s;  --tile-ease:linear; --shine-anim:shineTwinkle; --shine-dur:2s; }
+body[data-theme="gems"]     { --tile-anim:tileTwinkle; --tile-dur:2.6s; --shine-anim:rainbowShimmer; --shine-dur:3s; }
+body[data-theme="donuts"]   { --tile-anim:tileBounce;  --tile-dur:1.5s; --shine-anim:glowPulse;    --shine-dur:2s; }
+body[data-theme="clover"]   { --tile-anim:tileWiggle;  --tile-dur:2.8s; --shine-anim:shineTwinkle; --shine-dur:1.6s; }
+body[data-theme="balloons"] { --tile-anim:tileFloat;   --tile-dur:2.6s; --shine-anim:glowPulse;    --shine-dur:2.4s; }
+body[data-theme="moon"]     { --tile-anim:tileRock;    --tile-dur:4.5s; --shine-anim:shineTwinkle; --shine-dur:3s; }
+body[data-theme="neon"]     { --tile-anim:tileZap;     --tile-dur:1.8s; --shine-anim:electricPulse; --shine-dur:1.4s; }
+
+
+
+/* ---------- 💎 SPARKLY GEMS (gem tiles, rainbow shimmer) ---------- */
+
+body[data-theme="gems"]{
+--page-bg:#f5f0ff;
+--shape-bg:
+linear-gradient(115deg, transparent 0 40%, rgba(255,255,255,0.7) 45%, transparent 50%),
+linear-gradient(160deg,#ff8fab,#b388ff 50%,#4cc9f0);
+}
+body[data-theme="gems"] .tile:nth-child(3n+2){ --shape-bg:linear-gradient(115deg, transparent 0 40%, rgba(255,255,255,0.7) 45%, transparent 50%), linear-gradient(160deg,#80ffdb,#4cc9f0); }
+body[data-theme="gems"] .tile:nth-child(3n+3){ --shape-bg:linear-gradient(115deg, transparent 0 40%, rgba(255,255,255,0.7) 45%, transparent 50%), linear-gradient(160deg,#ffd6ff,#c77dff); }
+body[data-theme="gems"] .deco.anim{ animation-name:magicTwinkleGem; }
+@keyframes magicTwinkleGem{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.12) translateY(-3px);}
+}
+body[data-theme="gems"] .openBtn{
+background:linear-gradient(90deg,#ff8fab,#b388ff,#4cc9f0);
+color:#fff;
+}
+body[data-theme="gems"] .tile.opening{ animation:gemFlash 0.7s ease-in-out; }
+@keyframes gemFlash{
+0%,100%{transform:scale(1) rotate(0);filter:brightness(1);}
+50%{transform:scale(1.18) rotate(8deg);filter:brightness(1.6);}
+}
+
+
+/* ---------- 🍩 DONUT SHOP (donut tiles with a hole) ---------- */
+
+body[data-theme="donuts"]{
+--page-bg:#fff4ec;
+--shape-bg:
+radial-gradient(circle at 30% 30%, #fff 0 2px, transparent 3px),
+radial-gradient(circle at 70% 25%, #ffd166 0 2px, transparent 3px),
+radial-gradient(circle at 75% 70%, #06d6a0 0 2px, transparent 3px),
+radial-gradient(circle at 25% 72%, #3a86ff 0 2px, transparent 3px),
+radial-gradient(circle at 50% 50%, #ff8fab 0 62%, #e9a96b 63%);
+}
+body[data-theme="donuts"] .tile:nth-child(3n+2){ --shape-bg:radial-gradient(circle at 30% 30%, #fff 0 2px, transparent 3px), radial-gradient(circle at 72% 70%, #ff006e 0 2px, transparent 3px), radial-gradient(circle at 50% 50%, #6f4518 0 62%, #e9a96b 63%); }
+body[data-theme="donuts"] .tile:nth-child(3n+3){ --shape-bg:radial-gradient(circle at 30% 30%, #ff006e 0 2px, transparent 3px), radial-gradient(circle at 72% 70%, #3a86ff 0 2px, transparent 3px), radial-gradient(circle at 50% 50%, #fff3b0 0 62%, #e9a96b 63%); }
+body[data-theme="donuts"] .deco.anim{ animation-name:jelly; }
+body[data-theme="donuts"] .openBtn{
+background:linear-gradient(180deg,#ff8fab,#ff006e);
+color:#fff;
+border-radius:999px;
+}
+body[data-theme="donuts"] .tile.opening{ animation:donutRoll 0.7s ease-in-out; }
+@keyframes donutRoll{
+0%{transform:rotate(0) translateX(0);}
+40%{transform:rotate(-90deg) translateX(-6px);}
+100%{transform:rotate(-360deg) translateX(0);}
+}
+
+
+/* ---------- 🍀 LUCKY CLOVER (clover tiles) ---------- */
+
+body[data-theme="clover"]{
+--page-bg:#f0fbe6;
+--shape-bg:
+radial-gradient(circle at 30% 30%, rgba(255,255,255,0.8) 0 2px, transparent 3px),
+radial-gradient(circle at 72% 28%, rgba(255,240,150,0.9) 0 2px, transparent 3px),
+radial-gradient(circle at 68% 74%, rgba(255,255,255,0.8) 0 2px, transparent 3px),
+radial-gradient(circle at 50% 50%, #9ef01a, #38b000 75%);
+}
+body[data-theme="clover"] .deco.anim{ animation-name:bloomPulse; }
+body[data-theme="clover"] .openBtn{
+background:linear-gradient(180deg,#ffe066,#ffb703);
+color:#2b7a0b;
+}
+body[data-theme="clover"] .tile.opening{ animation:luckySpin 0.7s ease-in-out; }
+@keyframes luckySpin{
+0%{transform:rotate(0) scale(1);}
+50%{transform:rotate(45deg) scale(1.18);}
+100%{transform:rotate(90deg) scale(1);}
+}
+
+
+/* ---------- 🎈 BALLOON PARTY (balloon tiles) ---------- */
+
+body[data-theme="balloons"]{
+--page-bg:#fff8f0;
+--shape-bg:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.75) 0 10%, transparent 22%), #ff595e;
+}
+body[data-theme="balloons"] .tile:nth-child(5n+2){ --shape-bg:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.75) 0 10%, transparent 22%), #ffca3a; }
+body[data-theme="balloons"] .tile:nth-child(5n+3){ --shape-bg:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.75) 0 10%, transparent 22%), #8ac926; }
+body[data-theme="balloons"] .tile:nth-child(5n+4){ --shape-bg:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.75) 0 10%, transparent 22%), #1982c4; }
+body[data-theme="balloons"] .tile:nth-child(5n+5){ --shape-bg:radial-gradient(circle at 35% 30%, rgba(255,255,255,0.75) 0 10%, transparent 22%), #b388ff; }
+body[data-theme="balloons"] .deco.anim{ animation-name:toyBounce; }
+body[data-theme="balloons"] .openBtn{
+background:linear-gradient(90deg,#ff595e,#ffca3a,#8ac926,#1982c4);
+color:#fff;
+text-shadow:0 1px 2px rgba(0,0,0,0.4);
+border-radius:999px;
+}
+body[data-theme="balloons"] .tile.opening{ animation:balloonSquish 0.7s ease-in-out; }
+@keyframes balloonSquish{
+0%,100%{transform:scale(1,1) translateY(0);}
+30%{transform:scale(1.15,0.88) translateY(4px);}
+60%{transform:scale(0.9,1.15) translateY(-12px);}
+}
+
+
+/* ---------- 🌙 SLEEPY MOON (crescent moon tiles) ---------- */
+
+body[data-theme="moon"]{
+--page-bg:#1f2a5c;
+--shape-bg:radial-gradient(circle at 35% 40%, #fffbe0, #ffe66d 55%, #ffc300);
+}
+body[data-theme="moon"] #instructionText{ color:#fff; }
+body[data-theme="moon"] .deco.anim{ animation-name:floatSpace; }
+body[data-theme="moon"] .openBtn{
+background:linear-gradient(180deg,#bdb2ff,#7b6cf6);
+color:#fff;
+border-radius:999px;
+}
+body[data-theme="moon"] .tile.opening{ animation:moonSwing 0.7s ease-in-out; }
+@keyframes moonSwing{
+0%,100%{transform:rotate(0) scale(1);}
+30%{transform:rotate(-25deg) scale(1.1);}
+70%{transform:rotate(20deg) scale(1.12);}
+}
+
+
+/* ---------- ⚡ NEON ARCADE (diamond tiles, electric pulse) ---------- */
+
+body[data-theme="neon"]{
+--page-bg:#14102b;
+--shape-bg:linear-gradient(160deg,#ff00e6,#7a00ff);
+}
+body[data-theme="neon"] #instructionText{ color:#fff; }
+body[data-theme="neon"] .tile:nth-child(3n+2){ --shape-bg:linear-gradient(160deg,#00f5ff,#0066ff); }
+body[data-theme="neon"] .tile:nth-child(3n+3){ --shape-bg:linear-gradient(160deg,#39ff14,#00a86b); }
+body[data-theme="neon"] .deco.anim{ animation-name:dance; }
+@keyframes dance{
+0%,100%{transform:rotate(0) translateY(0);}
+25%{transform:rotate(-12deg) translateY(-4px);}
+75%{transform:rotate(12deg) translateY(-4px);}
+}
+body[data-theme="neon"] .openBtn{
+background:#111;
+color:#39ff14;
+border:2px solid #39ff14;
+box-shadow:0 0 10px #39ff14, 0 0 22px #00f5ff;
+}
+body[data-theme="neon"] .tile.opening{ animation:zapOpen 0.7s linear; }
+@keyframes zapOpen{
+0%,100%{transform:scale(1);filter:brightness(1);}
+10%,30%,50%{transform:scale(1.12);filter:brightness(2);}
+20%,40%,60%{transform:scale(0.96);filter:brightness(1);}
+}
+
+/* moon: sit the hiding spot on the crescent, not in its gap */
+body[data-shape="moon"] .tile .deco{
+padding-right:26%;
+padding-top:6%;
+box-sizing:border-box;
+}
