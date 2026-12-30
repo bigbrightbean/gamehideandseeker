@@ -312,7 +312,12 @@ const animalGroups = {
   ["🦉","owl","owls"],
   ["🦝","raccoon","raccoons"],
   ["🦌","deer","deer"],
-  ["🦇","bat","bats"]
+  ["🦇","bat","bats"],
+  ["🐺","wolf","wolves"],
+  ["🦫","beaver","beavers"],
+  ["🦡","badger","badgers"],
+  ["🐗","boar","boars"],
+  ["🦨","skunk","skunks"]
 ],
 "🐮 Farm": [
   ["🐮","cow","cows"],
@@ -322,7 +327,14 @@ const animalGroups = {
   ["🐐","goat","goats"],
   ["🐥","chick","chicks"],
   ["🦆","duck","ducks"],
-  ["🐭","mouse","mice"]
+  ["🐭","mouse","mice"],
+  ["🐔","chicken","chickens"],
+  ["🐓","rooster","roosters"],
+  ["🦃","turkey","turkeys"],
+  ["🐂","ox","oxen"],
+  ["🐏","ram","rams"],
+  ["🦙","llama","llamas"],
+  ["🦢","swan","swans"]
 ],
 "🦁 Jungle & Safari": [
   ["🦁","lion","lions"],
@@ -335,7 +347,13 @@ const animalGroups = {
   ["🦛","hippo","hippos"],
   ["🦘","kangaroo","kangaroos"],
   ["🦜","parrot","parrots"],
-  ["🦩","flamingo","flamingos"]
+  ["🦩","flamingo","flamingos"],
+  ["🐆","leopard","leopards"],
+  ["🦏","rhino","rhinos"],
+  ["🐊","crocodile","crocodiles"],
+  ["🦍","gorilla","gorillas"],
+  ["🐪","camel","camels"],
+  ["🦧","orangutan","orangutans"]
 ],
 "🐠 Sea": [
   ["🐠","fish","fish"],
@@ -346,21 +364,48 @@ const animalGroups = {
   ["🦀","crab","crabs"],
   ["🦭","seal","seals"],
   ["🐧","penguin","penguins"],
-  ["🦦","otter","otters"]
+  ["🦦","otter","otters"],
+  ["🦈","shark","sharks"],
+  ["🦞","lobster","lobsters"],
+  ["🦐","shrimp","shrimp"],
+  ["🦑","squid","squid"],
+  ["🪼","jellyfish","jellyfish"],
+  ["🐡","pufferfish","pufferfish"],
+  ["🐋","blue whale","blue whales"]
 ],
-"🐞 Bugs": [
+"🐞 Bugs & Crawlers": [
   ["🐞","ladybug","ladybugs"],
   ["🐝","bee","bees"],
   ["🦋","butterfly","butterflies"],
   ["🐌","snail","snails"],
-  ["🐛","caterpillar","caterpillars"]
+  ["🐛","caterpillar","caterpillars"],
+  ["🐜","ant","ants"],
+  ["🦗","cricket","crickets"],
+  ["🕷️","spider","spiders"],
+  ["🦂","scorpion","scorpions"],
+  ["🪲","beetle","beetles"],
+  ["🦟","mosquito","mosquitoes"],
+  ["🪰","fly","flies"],
+  ["🪱","worm","worms"],
+  ["🐍","snake","snakes"],
+  ["🦎","lizard","lizards"]
 ],
-"✨ Pets & Magic": [
+"✨ Pets, Birds & Dragons": [
   ["🐱","cat","cats"],
   ["🐹","hamster","hamsters"],
   ["🐸","frog","frogs"],
   ["🦄","unicorn","unicorns"],
-  ["🦕","dinosaur","dinosaurs"]
+  ["🦕","dinosaur","dinosaurs"],
+  ["🐇","rabbit","rabbits"],
+  ["🐦","bird","birds"],
+  ["🦚","peacock","peacocks"],
+  ["🦖","T-rex","T-rexes"],
+  ["🐉","dragon","dragons"],
+  ["🐲","baby dragon","baby dragons"],
+  ["🦤","dodo","dodos"],
+  ["🪿","goose","geese"],
+  ["🦬","bison","bison"],
+  ["🦣","mammoth","mammoths"]
 ]
 }
 
@@ -370,6 +415,104 @@ const animalNames = {}
 const animalPlurals = {}
 Object.values(animalGroups).forEach(list => list.forEach(([e,n,p])=>{
   animals.push(e)
+  animalNames[e] = n
+  animalPlurals[e] = p
+}))
+
+/* things worth finding (not animals) — used only in the dropdown */
+const itemGroups = {
+"👑 Treasure": [
+  ["👑","crown","crowns"],
+  ["💎","jewel","jewels"],
+  ["💍","ring","rings"],
+  ["🏆","trophy","trophies"],
+  ["🪙","gold coin","gold coins"],
+  ["🔑","key","keys"],
+  ["📿","necklace","necklaces"],
+  ["💰","money bag","money bags"],
+  ["🏅","medal","medals"],
+  ["🥇","gold medal","gold medals"],
+  ["🗝️","old key","old keys"],
+  ["📜","scroll","scrolls"],
+  ["🗺️","treasure map","treasure maps"],
+  ["🧭","compass","compasses"],
+  ["🏺","vase","vases"]
+],
+"⭐ Stars & Sky": [
+  ["⭐","star","stars"],
+  ["🌟","glowing star","glowing stars"],
+  ["✨","sparkle","sparkles"],
+  ["💫","shooting star","shooting stars"],
+  ["🌠","falling star","falling stars"],
+  ["🌙","moon","moons"],
+  ["🌕","full moon","full moons"],
+  ["☀️","sun","suns"],
+  ["🌈","rainbow","rainbows"],
+  ["☁️","cloud","clouds"],
+  ["⚡","lightning bolt","lightning bolts"],
+  ["🪐","planet","planets"],
+  ["☄️","comet","comets"],
+  ["🎆","firework","fireworks"],
+  ["🎇","sparkler","sparklers"]
+],
+"🧸 Toys": [
+  ["🧸","teddy bear","teddy bears"],
+  ["🪁","kite","kites"],
+  ["🚗","toy car","toy cars"],
+  ["🎈","balloon","balloons"],
+  ["🧩","puzzle piece","puzzle pieces"],
+  ["🎲","dice","dice"],
+  ["🪀","yo-yo","yo-yos"],
+  ["🪆","doll","dolls"],
+  ["🎮","game controller","game controllers"],
+  ["🚂","toy train","toy trains"],
+  ["🚀","toy rocket","toy rockets"],
+  ["🪅","piñata","piñatas"],
+  ["🛴","scooter","scooters"],
+  ["🧶","ball of yarn","balls of yarn"],
+  ["🎠","carousel horse","carousel horses"],
+  ["🪃","boomerang","boomerangs"]
+],
+"🍎 Food & Treats": [
+  ["🍎","apple","apples"],
+  ["🍌","banana","bananas"],
+  ["🍓","strawberry","strawberries"],
+  ["🍉","watermelon","watermelons"],
+  ["🍩","donut","donuts"],
+  ["🍪","cookie","cookies"],
+  ["🍦","ice cream","ice creams"],
+  ["🧁","cupcake","cupcakes"],
+  ["🍭","lollipop","lollipops"],
+  ["🍫","chocolate bar","chocolate bars"],
+  ["🍕","pizza","pizzas"],
+  ["🍔","burger","burgers"],
+  ["🍟","fries","fries"],
+  ["🌭","hot dog","hot dogs"],
+  ["🥕","carrot","carrots"],
+  ["🍇","grapes","grapes"],
+  ["🍒","cherry","cherries"],
+  ["🍑","peach","peaches"]
+],
+"🎁 Objects": [
+  ["🎁","present","presents"],
+  ["⚽","ball","balls"],
+  ["🔔","bell","bells"],
+  ["🎺","trumpet","trumpets"],
+  ["📚","book","books"],
+  ["🎨","paint palette","paint palettes"],
+  ["🕯️","candle","candles"],
+  ["☂️","umbrella","umbrellas"],
+  ["🎸","guitar","guitars"],
+  ["🥁","drum","drums"],
+  ["🎤","microphone","microphones"],
+  ["📷","camera","cameras"],
+  ["⏰","alarm clock","alarm clocks"],
+  ["🔦","flashlight","flashlights"],
+  ["🧢","cap","caps"],
+  ["👟","sneaker","sneakers"]
+]
+}
+Object.values(itemGroups).forEach(list => list.forEach(([e,n,p])=>{
   animalNames[e] = n
   animalPlurals[e] = p
 }))
@@ -565,7 +708,7 @@ sunny: {
 
 gems: {
   shape:"gem",
-  deco:["👑","💍","🔮","🎀","⭐","🪄"],
+  deco:["👑","💍","💠","🎀","⭐","🏆"],
   openLabel:"OPEN",
   openFx:["💎","✨","💠","🌟"],
   confettiColors:["#ff5c8a","#b388ff","#4cc9f0","#80ffdb","#ffd60a","#ffffff"],
@@ -621,9 +764,234 @@ neon: {
   confettiColors:["#ff00e6","#00f5ff","#39ff14","#fffb00","#ff6b00","#b026ff"],
   confettiEmoji:["⚡","👾","🎮","⭐","💥"],
   round:false
+},
+
+castle: {
+  deco:["🏰","👑","🛡️","🔔","🔑","🚩","🧱","📜","🕯️","🪞"],
+  openLabel:"OPEN",
+  openFx:["👑","✨","🔑","⭐"],
+  confettiColors:["#b0b7c3","#ffd84d","#8e44ad","#e74c3c","#3498db","#ecf0f1"],
+  confettiEmoji:["👑","✨","🏰","⭐","🔔"],
+  round:false
+},
+
+circus: {
+  deco:["🎪","🎭","🎟️","🎠","🎡","🎢","🤹","🎈","🎺","🎩"],
+  openLabel:"OPEN",
+  openFx:["🎈","✨","🎊","⭐"],
+  confettiColors:["#e53935","#ffffff","#ffd600","#1e88e5","#43a047","#ff4081"],
+  confettiEmoji:["🎈","🎊","🎉","⭐","✨"],
+  round:false
+},
+
+volcano: {
+  deco:["🌋","🪨","🔥","🌴","🥥","🏝️","🌊","💨","⛰️","🍍"],
+  openLabel:"OPEN",
+  openFx:["🔥","✨","🌴","🥥"],
+  confettiColors:["#ff5722","#ff9800","#ffc107","#795548","#4caf50","#ffeb3b"],
+  confettiEmoji:["🔥","🌴","🥥","✨","⭐"],
+  round:false
+},
+
+dunes: {
+  deco:["🌵","🏺","⛺","🌞","🏜️","🏕️","🌅","🪨","🧭","🛖"],
+  openLabel:"OPEN",
+  openFx:["☀️","✨","🏺","🌵"],
+  confettiColors:["#e0a458","#f4d58d","#c1440e","#6b8f3a","#f9e4b7","#8d5524"],
+  confettiEmoji:["☀️","🌵","🏺","✨","⭐"],
+  round:false
+},
+
+mountain: {
+  deco:["⛰️","🏔️","🌲","🏕️","🪵","🗻","🌄","🥾","🎒","🧗"],
+  openLabel:"OPEN",
+  openFx:["❄️","✨","🌲","⛰️"],
+  confettiColors:["#90a4ae","#eceff1","#2e7d32","#5d4037","#42a5f5","#ffffff"],
+  confettiEmoji:["❄️","🌲","⛰️","✨","⭐"],
+  round:false
+},
+
+city: {
+  deco:["🏢","🏬","🚦","🏙️","🏗️","🚏","🏪","🏦","🌆","🚧"],
+  openLabel:"OPEN",
+  openFx:["🚦","✨","🏢","⭐"],
+  confettiColors:["#37474f","#ffd600","#ff5252","#00c853","#2979ff","#eceff1"],
+  confettiEmoji:["🚦","🏙️","✨","⭐","🏢"],
+  round:false
+},
+
+pizza: {
+  deco:["🍕","🍅","🧀","🍄","🫑","🧅","🌶️","🥓","🫒","🍖"],
+  openLabel:"OPEN",
+  openFx:["🍕","🧀","✨","🍅"],
+  confettiColors:["#e53935","#ffb300","#fff176","#43a047","#8d6e63","#ffffff"],
+  confettiEmoji:["🍕","🍅","🧀","🍄","✨"],
+  round:true
+},
+
+stage: {
+  deco:["🎸","🎹","🥁","🎤","🎧","🎷","🎻","🎺","📻","🎼"],
+  openLabel:"OPEN",
+  openFx:["🎵","✨","🎶","⭐"],
+  confettiColors:["#e040fb","#00e5ff","#ffea00","#ff1744","#76ff03","#ffffff"],
+  confettiEmoji:["🎵","🎶","✨","⭐","🎸"],
+  round:false
+},
+
+lab: {
+  deco:["🧪","🔬","🧬","🔭","⚗️","🧫","💡","🧲","🔋","🧮"],
+  openLabel:"OPEN",
+  openFx:["🧪","✨","💡","⭐"],
+  confettiColors:["#00bfa5","#64ffda","#ffffff","#7c4dff","#ffea00","#40c4ff"],
+  confettiEmoji:["🧪","🔬","✨","⭐","🧬"],
+  round:false
+},
+
+pirate: {
+  deco:["🗺️","💰","⚓","🏝️","🧭","🏴‍☠️","⛵","🪙","📦","🛶"],
+  openLabel:"OPEN",
+  openFx:["💰","✨","⚓","🪙"],
+  confettiColors:["#ffd600","#8d5524","#00acc1","#c62828","#f5deb3","#ffffff"],
+  confettiEmoji:["💰","🪙","⚓","✨","⭐"],
+  round:false
+},
+
+birthday: {
+  deco:["🎂","🎁","🎉","🧁","🎊","🎈","🍰","🪅","🎀","🥳"],
+  openLabel:"OPEN",
+  openFx:["🎉","🎈","✨","🎊"],
+  confettiColors:["#ff4081","#ffd600","#40c4ff","#69f0ae","#b388ff","#ff9100"],
+  confettiEmoji:["🎉","🎈","🎊","✨","⭐"],
+  round:false
+},
+
+school: {
+  deco:["📚","✏️","🎒","🖍️","📐","📏","📓","🔔","🧮","🖊️"],
+  openLabel:"OPEN",
+  openFx:["✏️","✨","📚","⭐"],
+  confettiColors:["#2e7d32","#ffd600","#e53935","#1e88e5","#ffffff","#fb8c00"],
+  confettiEmoji:["✏️","📚","⭐","✨","🎒"],
+  round:false
+},
+
+firestation: {
+  deco:["🚒","🚨","🧯","🪜","🚪","🔥","💧","⛑️","🚰","📟"],
+  openLabel:"OPEN",
+  openFx:["🚨","✨","💧","⭐"],
+  confettiColors:["#e53935","#ffd600","#ffffff","#1e88e5","#ff7043","#263238"],
+  confettiEmoji:["🚒","🚨","💧","⭐","✨"],
+  round:false
+},
+
+bakery: {
+  deco:["🥐","🍞","🥖","🥨","🍰","🧁","🍪","🥧","🍩","🥯"],
+  openLabel:"OPEN",
+  openFx:["🥐","✨","🍞","⭐"],
+  confettiColors:["#d4a373","#ffe8cc","#ff8fab","#8d5524","#fff3b0","#ffffff"],
+  confettiEmoji:["🥐","🍞","🍰","✨","⭐"],
+  round:false
+},
+
+artstudio: {
+  deco:["🎨","🖌️","✂️","🧵","🖼️","🪡","🧶","📎","🖍️","📐"],
+  openLabel:"OPEN",
+  openFx:["🎨","✨","🖌️","⭐"],
+  confettiColors:["#f44336","#ffeb3b","#2196f3","#4caf50","#9c27b0","#ff9800"],
+  confettiEmoji:["🎨","🖌️","⭐","✨","🌈"],
+  round:false
+},
+
+playground: {
+  deco:["🛝","🛹","🚲","⚽","🏀","🏈","🛼","🪁","🎠","🏓"],
+  openLabel:"OPEN",
+  openFx:["⚽","✨","🏀","⭐"],
+  confettiColors:["#43a047","#ffd600","#e53935","#1e88e5","#fb8c00","#ffffff"],
+  confettiEmoji:["⚽","🏀","⭐","✨","🛝"],
+  round:false
+},
+
+holiday: {
+  deco:["🎄","🧦","🕯️","🍪","🥛","🎁","⛄","❄️","🔔","🧣"],
+  openLabel:"OPEN",
+  openFx:["❄️","✨","🎄","⭐"],
+  confettiColors:["#c62828","#2e7d32","#ffd600","#ffffff","#1565c0","#ff8a80"],
+  confettiEmoji:["❄️","🎄","⭐","✨","🎁"],
+  round:false
+},
+
+
+
+icecream: {
+  deco:["🍦","🍧","🍨","🥤","🍒","🍓","🍫","🧁","🍭","🥄"],
+  openLabel:"OPEN",
+  openFx:["🍦","✨","🍒","⭐"],
+  confettiColors:["#f8bbd0","#fff9c4","#b2ebf2","#a5d6a7","#d7ccc8","#ff4081"],
+  confettiEmoji:["🍦","🍨","🍒","✨","⭐"],
+  round:false
+},
+
+trainstation: {
+  deco:["🚂","🚃","🚉","🚏","🛤️","🧳","🎫","🚦","🔔","⏰"],
+  openLabel:"OPEN",
+  openFx:["🚂","✨","🎫","⭐"],
+  confettiColors:["#455a64","#ffd600","#e53935","#1e88e5","#ffffff","#8d6e63"],
+  confettiEmoji:["🚂","🎫","⭐","✨","🚉"],
+  round:false
+},
+
+airport: {
+  deco:["✈️","🛫","🛬","🧳","🛂","🚁","🛩️","🗼","🪂","🎫"],
+  openLabel:"OPEN",
+  openFx:["✈️","✨","☁️","⭐"],
+  confettiColors:["#1e88e5","#ffffff","#ffd600","#e53935","#90caf9","#b0bec5"],
+  confettiEmoji:["✈️","☁️","⭐","✨","🛫"],
+  round:false
+},
+
+veggie: {
+  deco:["🥕","🌽","🥦","🍅","🥔","🍆","🥬","🧅","🫑","🌶️"],
+  openLabel:"OPEN",
+  openFx:["🥕","✨","🌽","⭐"],
+  confettiColors:["#43a047","#ff7043","#ffd600","#8e24aa","#c62828","#a5d6a7"],
+  confettiEmoji:["🥕","🌽","🥦","✨","⭐"],
+  round:false
+},
+
+picnic: {
+  deco:["🧺","🍉","🥪","🍇","🥤","🍎","🧃","🍌","🥧","🍓"],
+  openLabel:"OPEN",
+  openFx:["🍉","✨","🍇","⭐"],
+  confettiColors:["#e53935","#ffffff","#ffd600","#43a047","#ff8a65","#fff59d"],
+  confettiEmoji:["🍉","🍎","🍇","✨","⭐"],
+  round:false
+},
+
+garage: {
+  deco:["🚗","🚕","🚙","🛻","🚓","🚑","🚌","🏎️","🛞","⛽"],
+  openLabel:"OPEN",
+  openFx:["🚗","✨","🛞","⭐"],
+  confettiColors:["#ff5722","#ffd600","#1e88e5","#eceff1","#43a047","#263238"],
+  confettiEmoji:["🚗","🏎️","🛞","⭐","✨"],
+  round:false
+},
+
+bathtime: {
+  deco:["🛁","🧼","🧽","🚿","🪥","🧴","🧻","🪞","🫧","🧺"],
+  openLabel:"OPEN",
+  openFx:["🫧","✨","🧼","⭐"],
+  confettiColors:["#4dd0e1","#ffffff","#b2ebf2","#f8bbd0","#fff59d","#80deea"],
+  confettiEmoji:["🫧","🧼","⭐","✨","🛁"],
+  round:false
+},
+
+sportsday: {
+  deco:["🏀","🏈","⚾","🎾","🏐","🏓","🥅","🏅","⛳","🥊"],
+  openLabel:"OPEN",
+  openFx:["🏅","✨","⚽","⭐"],
+  confettiColors:["#43a047","#ffffff","#ffd600","#e53935","#1e88e5","#ff9800"],
+  confettiEmoji:["🏅","⚽","🏀","⭐","✨"],
+  round:false
 }
-
-
 }
 
 
@@ -658,7 +1026,32 @@ const themeFx = {
   clover: { glitter:["🍀","✨","🪙"], wave:"triangle", notes:[587,740,880,1175] },
   balloons:{ glitter:["🎈","✨","🎉"], wave:"square",  notes:[523,659,784,1047] },
   moon:   { glitter:["⭐","✨","🌙"], wave:"sine",     notes:[440,554,659,880] },
-  neon:   { glitter:["⚡","✨","💥"], wave:"sawtooth", notes:[523,659,784,1047] }
+  neon:   { glitter:["⚡","✨","💥"], wave:"sawtooth", notes:[523,659,784,1047] },
+  castle: { glitter:["✨","👑","⭐"], wave:"triangle", notes:[392,494,587,784] },
+  circus: { glitter:["✨","🎈","🎊"], wave:"square", notes:[523,659,784,988] },
+  volcano: { glitter:["✨","🔥","⭐"], wave:"sawtooth", notes:[196,247,294,392] },
+  dunes: { glitter:["✨","☀️","⭐"], wave:"triangle", notes:[330,392,440,587] },
+  mountain: { glitter:["✨","❄️","⭐"], wave:"sine", notes:[294,370,440,587] },
+  city: { glitter:["✨","🚦","⭐"], wave:"square", notes:[262,330,392,523] },
+  pizza: { glitter:["✨","🍕","🧀"], wave:"triangle", notes:[440,554,659,880] },
+  stage: { glitter:["✨","🎵","⭐"], wave:"sawtooth", notes:[330,415,494,659] },
+  lab: { glitter:["✨","🧪","⭐"], wave:"sine", notes:[523,622,740,988] },
+  pirate: { glitter:["✨","💰","⭐"], wave:"triangle", notes:[294,349,440,523] },
+  birthday: { glitter:["✨","🎉","🎈"], wave:"triangle", notes:[523,659,784,1047] },
+  school: { glitter:["✨","✏️","⭐"], wave:"triangle", notes:[392,494,587,784] },
+  firestation: { glitter:["✨","🚨","⭐"], wave:"square", notes:[440,587,440,587] },
+  bakery: { glitter:["✨","🥐","⭐"], wave:"sine", notes:[349,440,523,698] },
+  artstudio: { glitter:["✨","🎨","⭐"], wave:"sine", notes:[523,587,659,784] },
+  playground: { glitter:["✨","⚽","⭐"], wave:"square", notes:[392,523,659,784] },
+  holiday: { glitter:["✨","❄️","⭐"], wave:"triangle", notes:[392,494,587,740] },
+  icecream: { glitter:["✨","🍦","⭐"], wave:"sine", notes:[523,622,784,932] },
+  trainstation: { glitter:["✨","🚂","⭐"], wave:"square", notes:[392,494,587,740] },
+  airport: { glitter:["✨","✈️","⭐"], wave:"sine", notes:[440,554,659,880] },
+  veggie: { glitter:["✨","🥕","⭐"], wave:"triangle", notes:[330,415,494,659] },
+  picnic: { glitter:["✨","🍉","⭐"], wave:"triangle", notes:[523,659,784,988] },
+  garage: { glitter:["✨","🚗","⭐"], wave:"sawtooth", notes:[196,262,330,392] },
+  bathtime: { glitter:["✨","🫧","⭐"], wave:"sine", notes:[587,698,880,1175] },
+  sportsday: { glitter:["✨","🏅","⭐"], wave:"square", notes:[392,523,659,784] }
 }
 const fx = ()=> themeFx[themeKey] || themeFx.forest
 
@@ -760,13 +1153,16 @@ const menuBtn = document.getElementById("menuBtn")
 
 const animalSelector = document.getElementById("animalSelector")
 const themeSelector = document.getElementById("themeSelector")
+const getItBtn = document.getElementById("getItBtn")
+const missBtn = document.getElementById("missBtn")
+const peekBtn = document.getElementById("peekBtn")
 
 
 /* ===================================================== */
 /* 🐾 FILL ANIMAL DROPDOWN */
 /* ===================================================== */
 
-Object.entries(animalGroups).forEach(([group,list])=>{
+Object.entries({...animalGroups, ...itemGroups}).forEach(([group,list])=>{
   const og = document.createElement("optgroup")
   og.label = group
   list.forEach(([e,n])=>{
@@ -783,6 +1179,7 @@ animalSelector.onchange = ()=>{
   winningAnimal = animalSelector.value
   updateInstruction()
   generateGrid()
+  newRoundPlan()
   buildPoints()
   resetScores()
 }
@@ -1178,7 +1575,7 @@ function applyTheme(key){
   grid.forEach(tile=>{
     if(tile.classList.contains("revealed")) return
     const decoEl = tile.querySelector(".deco")
-    if(decoEl) decoEl.innerText = pickOne(theme().deco)
+    if(decoEl) decoEl.innerText = pickOne(theme().deco.filter(e=>e!==winningAnimal))
   })
 
   const btn = document.querySelector(".openBtn")
@@ -1190,6 +1587,70 @@ function applyTheme(key){
 /* ===================================================== */
 /* 🌲 GENERATE GRID */
 /* ===================================================== */
+
+/* emojis in the same dropdown category as the one being hunted */
+/* ===================================================== */
+/* ✨ LIVELY TILES — random smoke / electric / glow      */
+/* on the hiding-spot emojis of the newer themes         */
+/* ===================================================== */
+
+const livelyFx = {
+  castle:["glow","smoke"],
+  circus:["glow","zap"],
+  volcano:["smoke","glow"],
+  dunes:["smoke","glow"],
+  mountain:["smoke","glow"],
+  city:["zap","glow","smoke"],
+  pizza:["smoke","glow"],
+  stage:["zap","glow"],
+  lab:["zap","smoke","glow"],
+  pirate:["glow","smoke"],
+  birthday:["glow","zap"],
+  school:["glow","zap"],
+  firestation:["smoke","zap","glow"],
+  bakery:["smoke","glow"],
+  artstudio:["glow","zap"],
+  playground:["glow","zap"],
+  holiday:["glow","smoke"],
+  icecream:["smoke","glow"],
+  trainstation:["smoke","zap","glow"],
+  airport:["glow","zap"],
+  veggie:["glow","smoke"],
+  picnic:["glow","smoke"],
+  garage:["smoke","zap","glow"],
+  bathtime:["glow","smoke"],
+  sportsday:["glow","zap"]
+}
+
+function sparkTile(){
+  if(document.hidden) return
+  const kinds = livelyFx[themeKey]
+  if(!kinds) return
+  const open = grid.filter(t =>
+    !t.classList.contains("revealed") &&
+    !t.classList.contains("opening") &&
+    !t.classList.contains("flip-out") &&
+    !t.classList.contains("flip-in"))
+  if(!open.length) return
+  const n = Math.random() < 0.5 ? 1 : 2
+  for(let i=0;i<n;i++){
+    const tile = pickOne(open)
+    const d = tile.querySelector(".deco")
+    if(!d || /(^| )fx-/.test(d.className)) continue
+    const kind = pickOne(kinds)
+    d.classList.add("fx-"+kind)
+    setTimeout(()=>d.classList.remove("fx-"+kind), 1300)
+  }
+}
+setInterval(sparkTile, 650)
+
+function categoryMembers(emoji){
+  const all = {...animalGroups, ...itemGroups}
+  for(const list of Object.values(all)){
+    if(list.some(x=>x[0]===emoji)) return list.map(x=>x[0]).filter(e=>e!==emoji)
+  }
+  return animals.filter(a=>a!==emoji)
+}
 
 function generateGrid(){
 
@@ -1223,7 +1684,7 @@ function generateGrid(){
   }
 
   /* 🎲 5 other animals hide in this board (changes every board) */
-  const others = animals.filter(a => a !== winningAnimal)
+  const others = categoryMembers(winningAnimal)
                         .sort(()=>Math.random()-0.5)
                         .slice(0,5)
 
@@ -1240,7 +1701,7 @@ function generateGrid(){
 
     const decoEl = document.createElement("div")
     decoEl.className = "deco"
-    decoEl.innerText = pickOne(theme().deco)
+    decoEl.innerText = pickOne(theme().deco.filter(e=>e!==winningAnimal))
 
     /* 60% of hiding spots move (each theme moves its own way) */
     if(Math.random() < 0.6){
@@ -1326,30 +1787,101 @@ function openTile(tile){
 
 }
 
+
+/* ===================================================== */
+/* 🟢 GET IT / MISS / PEEK                               */
+/* The result of each round is decided when the round    */
+/* starts, so PEEK can show it. GET IT forces the animal,*/
+/* MISS forces another one. Both reset every new round.  */
+/* ===================================================== */
+
+let forceHeart = false
+let forceMiss = false
+let plannedNatural = null
+let plannedOther = null
+let peekOpen = false
+
+function rollPlan(){
+  const open = grid.filter(t=>!t.classList.contains("revealed"))
+  const wins = open.filter(t=>t.dataset.animal === winningAnimal)
+  const others = open.filter(t=>t.dataset.animal !== winningAnimal)
+  plannedOther = others.length ? pickOne(others).dataset.animal : null
+  const p = open.length ? wins.length / open.length : 0
+  /* same no-waste rule as before: no natural hit in the first 4 reveals */
+  if(revealCount >= 4 && wins.length > 0 && Math.random() < p) plannedNatural = winningAnimal
+  else plannedNatural = plannedOther || winningAnimal
+}
+
+function currentPlan(){
+  if(forceHeart) return winningAnimal
+  if(forceMiss) return (plannedNatural !== winningAnimal) ? plannedNatural : (plannedOther || plannedNatural)
+  return plannedNatural
+}
+
+function refreshPeek(){
+  if(!peekBtn) return
+  if(peekOpen){
+    peekBtn.innerHTML = '<span class="peek-emoji">' + currentPlan() + '</span>'
+  } else {
+    peekBtn.innerHTML = "PEEK"
+  }
+}
+
+function syncGetMissButtons(){
+  getItBtn.classList.toggle("active", forceHeart)
+  missBtn.classList.toggle("active", forceMiss)
+  getItBtn.classList.toggle("muted", forceMiss)
+  missBtn.classList.toggle("muted", forceHeart)
+  getItBtn.disabled = forceMiss
+  missBtn.disabled = forceHeart
+}
+
+function newRoundPlan(){
+  forceHeart = false
+  forceMiss = false
+  syncGetMissButtons()
+  rollPlan()
+  peekOpen = false
+  refreshPeek()
+}
+
+getItBtn.onclick = ()=>{
+  if(busy || forceMiss) return
+  forceHeart = !forceHeart
+  syncGetMissButtons()
+  refreshPeek()
+}
+
+missBtn.onclick = ()=>{
+  if(busy || forceHeart) return
+  forceMiss = !forceMiss
+  syncGetMissButtons()
+  refreshPeek()
+}
+
+peekBtn.onclick = ()=>{
+  if(busy) return
+  peekOpen = !peekOpen
+  refreshPeek()
+}
+
 function revealTile(tile){
 
   tile.classList.remove("opening","dog","tiger")
 
   let resultAnimal = tile.dataset.animal
 
-  /* ===================================================== */
-  /* 🚫 NO-WASTE RIGGING (FIRST 4 REVEALS) */
-  /* ===================================================== */
-
-  if(revealCount < 4 && resultAnimal === winningAnimal){
-
-    const candidates = grid.filter(t =>
+  /* 🎯 make the tile show the planned result (swap keeps board counts) */
+  const planned = currentPlan()
+  if(planned && resultAnimal !== planned){
+    const swapTile = pickOne(grid.filter(t =>
       !t.classList.contains("revealed") &&
       t !== tile &&
-      t.dataset.animal !== winningAnimal
-    )
-
-    if(candidates.length > 0){
-      const swapTile = pickOne(candidates)
-      const temp = swapTile.dataset.animal
-      swapTile.dataset.animal = winningAnimal
-      resultAnimal = temp
-    }
+      t.dataset.animal === planned
+    ))
+    if(swapTile) swapTile.dataset.animal = resultAnimal
+    resultAnimal = planned
+    tile.dataset.animal = planned
   }
 
   revealCount++
@@ -1733,6 +2265,7 @@ setTimeout(()=>{
 
   currentIndex = Math.floor(Math.random()*words.length)
   loadWord(words[currentIndex])
+  newRoundPlan()
 
   busy = false
 
@@ -1757,6 +2290,7 @@ if(currentIndex >= words.length){
 lockGameArea()
 clearSelection()
 loadWord(words[currentIndex])
+newRoundPlan()
 
 busy = false
 
@@ -1789,6 +2323,7 @@ lockGameArea()
 applyTheme(themeSelector.value || "forest")
 loadWord(words[currentIndex])
 generateGrid()
+newRoundPlan()
 updateInstruction()
 buildPoints()
 
